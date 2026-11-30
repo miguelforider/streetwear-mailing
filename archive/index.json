@@ -1,5 +1,44 @@
 [
   {
+    "id": "6b0dc7f9a3c3b09397afeaf6",
+    "brand": "scuffers",
+    "brand_name": "Scuffers",
+    "category": "Streetwear",
+    "subject": "LAST HOURS.",
+    "from_name": "Scuffers®",
+    "from_email": "help@scuffers.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-11-30 19:01:05",
+    "folder": "scuffers/2026-11-30_last-hours",
+    "html_path": "scuffers/2026-11-30_last-hours/email.html"
+  },
+  {
+    "id": "6b0d65b458178befe917d41a",
+    "brand": "scuffers",
+    "brand_name": "Scuffers",
+    "category": "Streetwear",
+    "subject": "LAST CHANCE: CYBER MONDAY.",
+    "from_name": "Scuffers®",
+    "from_email": "help@scuffers.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-11-30 12:01:49",
+    "folder": "scuffers/2026-11-30_last-chance-cyber-monday",
+    "html_path": "scuffers/2026-11-30_last-chance-cyber-monday/email.html"
+  },
+  {
+    "id": "6b0c6840d0ddb97f4447f1c4",
+    "brand": "scuffers",
+    "brand_name": "Scuffers",
+    "category": "Streetwear",
+    "subject": "THE GIFT GUIDE.",
+    "from_name": "Scuffers®",
+    "from_email": "help@scuffers.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-11-29 18:00:26",
+    "folder": "scuffers/2026-11-29_the-gift-guide",
+    "html_path": "scuffers/2026-11-29_the-gift-guide/email.html"
+  },
+  {
     "id": "6b0bea26196a156537f5a7df",
     "brand": "nude-project",
     "brand_name": "Nude Project",
