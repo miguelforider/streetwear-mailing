@@ -5,6 +5,7 @@ Descarga newsletters de Mail.tm, detecta la marca y su categoría
 ('Directos moto', 'Streetwear', 'Técnica') y las guarda con HTML íntegro.
 """
 
+import html as html_lib
 import json
 import os
 import random
@@ -16,6 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
+from html.parser import HTMLParser
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -365,6 +367,181 @@ def extract_and_click_confirmation_link(html_body, text_body=""):
     return clicked
 
 
+class _HTMLTextExtractor(HTMLParser):
+    """Extrae texto visible legible desde el HTML de una newsletter."""
+
+    def __init__(self):
+        super().__init__()
+        self._skip_depth = 0
+        self._chunks = []
+
+    def handle_starttag(self, tag, attrs):
+        tag_l = tag.lower()
+        if tag_l in ("script", "style", "head", "title", "noscript", "svg"):
+            self._skip_depth += 1
+        elif tag_l in ("p", "div", "br", "tr", "li", "h1", "h2", "h3", "h4", "td"):
+            self._chunks.append(" ")
+
+    def handle_endtag(self, tag):
+        tag_l = tag.lower()
+        if tag_l in ("script", "style", "head", "title", "noscript", "svg") and self._skip_depth > 0:
+            self._skip_depth -= 1
+
+    def handle_data(self, data):
+        if self._skip_depth == 0 and data:
+            self._chunks.append(data)
+
+    def get_text(self):
+        raw = html_lib.unescape("".join(self._chunks))
+        # Eliminar caracteres invisibles usados en preheaders de email marketing
+        raw = re.sub(r"[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\xad\u034f\u180e\u2800]+", " ", raw)
+        # Colapsar espacios y saltos de línea
+        return re.sub(r"\s+", " ", raw).strip()
+
+
+def extract_clean_text(html_body, fallback_text=""):
+    """Convierte HTML de email en texto limpio para preview y búsqueda full-text."""
+    text = ""
+    if html_body:
+        try:
+            parser = _HTMLTextExtractor()
+            parser.feed(html_body)
+            parser.close()
+            text = parser.get_text()
+        except Exception:
+            text = re.sub(r"<[^>]+>", " ", html_body)
+            text = re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+    if not text and fallback_text:
+        text = re.sub(r"\s+", " ", fallback_text).strip()
+    return text
+
+
+def detect_campaign_type(subject, clean_text=""):
+    """
+    Clasifica la intención de la campaña:
+    - 'Welcome'
+    - 'Recordatorio'
+    - 'Early Access / Hype'
+    - 'Promo / Black Friday'
+    - 'Drop / Producto'
+    - 'Editorial / Marca'
+    """
+    subj = (subject or "").lower()
+    lead = (clean_text or "")[:300].lower()
+
+    # 1. Recordatorios / Carrito / Reactivación
+    reminder_patterns = [
+        r"still deciding",
+        r"a[uú]n pensando",
+        r"left something",
+        r"use your \d+%",
+        r"your \d+% is inside",
+        r"est[aá] esperando",
+        r"last one\s*[—-]",
+        r"tu .* gratis est[aá]",
+    ]
+    if any(re.search(p, subj) for p in reminder_patterns):
+        return "Recordatorio"
+
+    # 2. Welcome / Onboarding
+    welcome_patterns = [
+        r"\bwelcome\b",
+        r"bienvenid",
+        r"anmeldung erfolgreich",
+        r"get the emails you truly want",
+        r"a guide to patagonia",
+        r"we make quality gear for lifetimes",
+        r"inspired by silent sports",
+    ]
+    if any(re.search(p, subj) for p in welcome_patterns) or (
+        "thanks for signing up" in lead or "welcome to " in lead[:120]
+    ):
+        return "Welcome"
+
+    # 3. Early Access / Hype / Cuenta atrás
+    hype_patterns = [
+        r"early access",
+        r"password inside",
+        r"contrase[nñ]a",
+        r"be first in",
+        r"almost on the list",
+        r"\b24\s*h\b",
+        r"\b48\s*h\b",
+        r"24 hours",
+        r"48 hours",
+        r"24 horas",
+        r"cuenta atr[aá]s",
+        r"en unas horas",
+        r"drop soon",
+        r"drop date change",
+        r"est[aá]n cerca",
+        r"llevamos tiempo preparando",
+        r"todo preparado para las",
+        r"que no te pille fuera",
+        r"oportunidad a la vista",
+    ]
+    if any(re.search(p, subj) for p in hype_patterns):
+        return "Early Access / Hype"
+
+    # 4. Promo / Black Friday / Rebajas / Sorteos
+    promo_patterns = [
+        r"black friday",
+        r"cyber monday",
+        r"archive sales",
+        r"\bsale\b",
+        r"\bpromo\b",
+        r"\d+%\s*off",
+        r"descuento",
+        r"last hours",
+        r"last chance",
+        r"ends soon",
+        r"we pay you",
+        r"we give you a",
+        r"win your",
+        r"gift guide",
+        r"[uú]ltima llamada",
+        r"by price",
+        r"free .* waiting",
+    ]
+    if any(re.search(p, subj) for p in promo_patterns):
+        return "Promo / Black Friday"
+
+    # 5. Drop / Lanzamiento / Producto
+    drop_patterns = [
+        r"\bdrop\b",
+        r"live now",
+        r"\bnew in\b",
+        r"fall winter",
+        r"\bfw\d+",
+        r"\bss\d+",
+        r"\baw\d+",
+        r"best sellers",
+        r"best of the season",
+        r"new for fall",
+        r"new colors",
+        r"new pieces",
+        r"most special items",
+        r"best pants",
+        r"sneakers",
+        r"duffle bag",
+        r"freeride kit",
+        r"casual jackets",
+        r"hoodie season",
+        r"online only collection",
+        r"our picks",
+        r"your favs",
+        r"abierto a tod",
+        r"ya est[aá] aqu[ií]",
+        r"insulation",
+        r"ready for anything",
+    ]
+    if any(re.search(p, subj) for p in drop_patterns):
+        return "Drop / Producto"
+
+    # 6. Editorial / Storytelling / Comunidad
+    return "Editorial / Marca"
+
+
 def get_token(email_addr, password):
     """Autentica y devuelve el JWT Token."""
     res = api_request("/token", method="POST", data={"address": email_addr, "password": password})
@@ -374,25 +551,64 @@ def get_token(email_addr, password):
     return token
 
 
-def fetch_all():
+def fetch_all_messages(token, max_pages=10):
+    """Descarga todas las páginas disponibles de Mail.tm (evita perder emails si hay >30)."""
+    all_messages = []
+    for page in range(1, max_pages + 1):
+        res = api_request(f"/messages?page={page}", token=token)
+        if isinstance(res, list):
+            batch = res
+            has_next = False
+        elif isinstance(res, dict):
+            batch = res.get("hydra:member", res.get("data", []))
+            hydra_view = res.get("hydra:view") or {}
+            has_next = bool(hydra_view.get("hydra:next"))
+        else:
+            batch = []
+            has_next = False
+
+        if not batch:
+            break
+        all_messages.extend(batch)
+        if not has_next and len(batch) < 30:
+            break
+    return all_messages
+
+
+def enrich_item_metadata(item, html_body="", text_body=""):
+    """Normaliza marca, categoría, tipo de campaña y texto buscable de un registro."""
+    b_slug, b_name, cat = detect_brand_and_category(
+        item.get("from_name", ""), item.get("from_email", ""), item.get("subject", "")
+    )
+    item["brand"] = b_slug
+    item["brand_name"] = b_name
+    item["category"] = cat
+
+    if not html_body and item.get("html_path"):
+        html_file = ARCHIVE_DIR / item["html_path"]
+        if html_file.exists():
+            try:
+                html_body = html_file.read_text(encoding="utf-8", errors="replace")
+            except Exception:
+                html_body = ""
+
+    clean_text = extract_clean_text(html_body, text_body)
+    item["campaign_type"] = detect_campaign_type(item.get("subject", ""), clean_text)
+    if clean_text:
+        item["text_preview"] = clean_text[:220]
+        item["search_text"] = clean_text[:3500].lower()
+    else:
+        item.setdefault("text_preview", "")
+        item.setdefault("search_text", "")
+    return item
+
+
+def fetch_all(reindex_only=False):
     print("=" * 60)
     print("  Streetwear & Moto Newsletter Archiver")
     print("=" * 60)
 
     ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
-    env = load_env()
-    email_addr = env.get("MAILTM_EMAIL") or os.environ.get("MAILTM_EMAIL")
-    password = env.get("MAILTM_PASSWORD") or os.environ.get("MAILTM_PASSWORD")
-
-    if not email_addr or not password:
-        print("[!] Faltan credenciales en .env o variables de entorno (MAILTM_EMAIL, MAILTM_PASSWORD)")
-        return
-
-    try:
-        token = get_token(email_addr, password)
-    except Exception as e:
-        print(f"[!] Error de autenticación: {e}")
-        return
 
     processed_ids = set()
     if PROCESSED_FILE.exists():
@@ -410,117 +626,146 @@ def fetch_all():
         except Exception:
             index_data = []
 
-    print(f"[*] Conectado como: {email_addr}")
-    print("[*] Comprobando bandeja de entrada...")
-    messages_res = api_request("/messages?page=1", token=token)
-    if isinstance(messages_res, list):
-        messages = messages_res
-    elif isinstance(messages_res, dict):
-        messages = messages_res.get("hydra:member", messages_res.get("data", []))
-    else:
-        messages = []
-
-    print(f"[*] Mensajes encontrados: {len(messages)}")
-
     new_count = 0
-    for item in messages:
-        msg_id = item.get("id")
-        if not msg_id or msg_id in processed_ids:
-            continue
+    if not reindex_only:
+        env = load_env()
+        email_addr = env.get("MAILTM_EMAIL") or os.environ.get("MAILTM_EMAIL")
+        password = env.get("MAILTM_PASSWORD") or os.environ.get("MAILTM_PASSWORD")
+
+        if not email_addr or not password:
+            print("[!] Faltan credenciales en .env o variables de entorno (MAILTM_EMAIL, MAILTM_PASSWORD)")
+            return
 
         try:
-            detail = api_request(f"/messages/{msg_id}", token=token)
+            token = get_token(email_addr, password)
         except Exception as e:
-            print(f"[!] Error al descargar mensaje {msg_id}: {e}")
-            continue
+            print(f"[!] Error de autenticación: {e}")
+            return
 
-        from_obj = detail.get("from", {}) or {}
-        from_name = from_obj.get("name", "") or ""
-        from_email = from_obj.get("address", "") or ""
-        subject = detail.get("subject", "(Sin Asunto)") or "(Sin Asunto)"
-        created_at_raw = detail.get("createdAt", "")
+        print(f"[*] Conectado como: {email_addr}")
+        print("[*] Comprobando bandeja de entrada (con paginación)...")
+        messages = fetch_all_messages(token)
+        print(f"[*] Mensajes encontrados en bandeja: {len(messages)}")
 
-        try:
-            dt = datetime.fromisoformat(created_at_raw.replace("Z", "+00:00"))
-            date_str = dt.strftime("%Y-%m-%d %H:%M:%S")
-            date_prefix = dt.strftime("%Y-%m-%d")
-        except Exception:
-            date_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            date_prefix = datetime.now().strftime("%Y-%m-%d")
+        for item in messages:
+            msg_id = item.get("id")
+            if not msg_id or msg_id in processed_ids:
+                continue
 
-        # Extraer HTML
-        html_raw = detail.get("html")
-        html_body = ""
-        if isinstance(html_raw, list):
-            html_body = "".join(html_raw)
-        elif isinstance(html_raw, str):
-            html_body = html_raw
+            try:
+                detail = api_request(f"/messages/{msg_id}", token=token)
+            except Exception as e:
+                print(f"[!] Error al descargar mensaje {msg_id}: {e}")
+                continue
 
-        if not html_body:
+            from_obj = detail.get("from", {}) or {}
+            from_name = from_obj.get("name", "") or ""
+            from_email = from_obj.get("address", "") or ""
+            subject = detail.get("subject", "(Sin Asunto)") or "(Sin Asunto)"
+            created_at_raw = detail.get("createdAt", "")
+
+            try:
+                dt = datetime.fromisoformat(created_at_raw.replace("Z", "+00:00"))
+                date_str = dt.strftime("%Y-%m-%d %H:%M:%S")
+                date_prefix = dt.strftime("%Y-%m-%d")
+            except Exception:
+                date_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                date_prefix = datetime.now().strftime("%Y-%m-%d")
+
+            # Extraer HTML
+            html_raw = detail.get("html")
+            html_body = ""
+            if isinstance(html_raw, list):
+                html_body = "".join(html_raw)
+            elif isinstance(html_raw, str):
+                html_body = html_raw
+
             text_body = detail.get("text", "")
-            html_body = f"""<!DOCTYPE html>
+            if not html_body:
+                html_body = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>{subject}</title>
 <style>body{{font-family:sans-serif;padding:20px;white-space:pre-wrap;}}</style>
 </head><body>{text_body}</body></html>"""
 
-        brand_slug, brand_name, category = detect_brand_and_category(from_name, from_email, subject)
+            brand_slug, brand_name, category = detect_brand_and_category(from_name, from_email, subject)
 
-        # Detectar si es un correo transaccional de confirmación / doble opt-in
-        text_body = detail.get("text", "")
-        if is_confirmation_email(subject, from_name):
-            print(f"  [⚡] Correo de confirmación detectado ({brand_name}): '{subject}'")
-            print("      Haciendo clic automático en el enlace de confirmación para activar la suscripción...")
-            extract_and_click_confirmation_link(html_body, text_body)
+            # Detectar si es un correo transaccional de confirmación / doble opt-in
+            if is_confirmation_email(subject, from_name):
+                print(f"  [⚡] Correo de confirmación detectado ({brand_name}): '{subject}'")
+                print("      Haciendo clic automático en el enlace de confirmación para activar la suscripción...")
+                extract_and_click_confirmation_link(html_body, text_body)
+                processed_ids.add(msg_id)
+                print("      [✓] Suscripción activada y correo excluido del Swipe File (no es newsletter de producto).")
+                continue
+
+            subj_slug = slugify(subject, max_length=40)
+            folder_name = f"{date_prefix}_{subj_slug}"
+            target_dir = ARCHIVE_DIR / brand_slug / folder_name
+
+            # Evitar colisiones si llegan dos correos el mismo día con el mismo asunto
+            if target_dir.exists() and (target_dir / "meta.json").exists():
+                try:
+                    existing_meta = json.loads((target_dir / "meta.json").read_text(encoding="utf-8"))
+                    if existing_meta.get("id") != msg_id:
+                        folder_name = f"{folder_name}_{msg_id[-5:]}"
+                        target_dir = ARCHIVE_DIR / brand_slug / folder_name
+                except Exception:
+                    folder_name = f"{folder_name}_{msg_id[-5:]}"
+                    target_dir = ARCHIVE_DIR / brand_slug / folder_name
+
+            target_dir.mkdir(parents=True, exist_ok=True)
+
+            html_file = target_dir / "email.html"
+            with open(html_file, "w", encoding="utf-8") as f:
+                f.write(html_body)
+
+            meta = {
+                "id": msg_id,
+                "brand": brand_slug,
+                "brand_name": brand_name,
+                "category": category,
+                "subject": subject,
+                "from_name": from_name,
+                "from_email": from_email,
+                "to": email_addr,
+                "date": date_str,
+                "folder": str(target_dir.relative_to(ARCHIVE_DIR)),
+                "html_path": str(html_file.relative_to(ARCHIVE_DIR)),
+            }
+            enrich_item_metadata(meta, html_body=html_body, text_body=text_body)
+
+            with open(target_dir / "meta.json", "w", encoding="utf-8") as f:
+                json.dump(meta, f, indent=2, ensure_ascii=False)
+
+            index_data.append(meta)
             processed_ids.add(msg_id)
-            print("      [✓] Suscripción activada y correo excluido del Swipe File (no es newsletter de producto).")
-            continue
+            new_count += 1
+            print(f"  [+] [{category} | {brand_name} | {meta['campaign_type']}] {subject} ({date_prefix})")
 
-        subj_slug = slugify(subject, max_length=40)
-        folder_name = f"{date_prefix}_{subj_slug}"
-        target_dir = ARCHIVE_DIR / brand_slug / folder_name
-        target_dir.mkdir(parents=True, exist_ok=True)
-
-        html_file = target_dir / "email.html"
-        with open(html_file, "w", encoding="utf-8") as f:
-            f.write(html_body)
-
-        meta = {
-            "id": msg_id,
-            "brand": brand_slug,
-            "brand_name": brand_name,
-            "category": category,
-            "subject": subject,
-            "from_name": from_name,
-            "from_email": from_email,
-            "to": email_addr,
-            "date": date_str,
-            "folder": str(target_dir.relative_to(ARCHIVE_DIR)),
-            "html_path": str(html_file.relative_to(ARCHIVE_DIR)),
-        }
-
-        with open(target_dir / "meta.json", "w", encoding="utf-8") as f:
-            json.dump(meta, f, indent=2, ensure_ascii=False)
-
-        index_data.append(meta)
-        processed_ids.add(msg_id)
-        new_count += 1
-        print(f"  [+] [{category} | {brand_name}] {subject} ({date_prefix})")
-
-    # Limpieza proactiva: eliminar cualquier correo de confirmación residual y re-clasificar
+    # Limpieza proactiva: eliminar confirmaciones residuales y enriquecer índice existente
     cleaned_index = []
+    seen_ids = set()
     for item in index_data:
+        item_id = item.get("id")
+        if item_id and item_id in seen_ids:
+            continue
         if is_confirmation_email(item.get("subject", ""), item.get("from_name", "")):
             folder = ARCHIVE_DIR / item.get("folder", "")
             if folder.exists():
                 shutil.rmtree(folder, ignore_errors=True)
             print(f"  [-] Eliminado correo de confirmación residual: {item.get('subject')}")
         else:
-            b_slug, b_name, cat = detect_brand_and_category(
-                item.get("from_name", ""), item.get("from_email", ""), item.get("subject", "")
-            )
-            item["brand"] = b_slug
-            item["brand_name"] = b_name
-            item["category"] = cat
+            if reindex_only or "campaign_type" not in item or "search_text" not in item:
+                enrich_item_metadata(item)
+            else:
+                b_slug, b_name, cat = detect_brand_and_category(
+                    item.get("from_name", ""), item.get("from_email", ""), item.get("subject", "")
+                )
+                item["brand"] = b_slug
+                item["brand_name"] = b_name
+                item["category"] = cat
+            if item_id:
+                seen_ids.add(item_id)
             cleaned_index.append(item)
     index_data = cleaned_index
 
@@ -532,10 +777,13 @@ def fetch_all():
         json.dump(index_data, f, indent=2, ensure_ascii=False)
 
     print("=" * 60)
-    print(f"[✓] Finalizado: {new_count} nuevas newsletters guardadas.")
-    print(f"[*] Repositorio total: {len(index_data)} newsletters.")
+    if reindex_only:
+        print(f"[✓] Reindexado completado: {len(index_data)} newsletters actualizadas.")
+    else:
+        print(f"[✓] Finalizado: {new_count} nuevas newsletters guardadas.")
+        print(f"[*] Repositorio total: {len(index_data)} newsletters.")
     print("=" * 60)
 
 
 if __name__ == "__main__":
-    fetch_all()
+    fetch_all(reindex_only="--reindex" in sys.argv)

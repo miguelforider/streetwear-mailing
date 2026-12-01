@@ -1,68 +1,29 @@
-# Streetwear Mailing Swipe File (Mail.tm)
+# Streetwear & Moto Mailing Swipe File
 
-Sistema automatizado para recopilar, archivar y analizar newsletters de marcas de streetwear usando la API de **Mail.tm**.
-
----
-
-## 🚀 Inicio Rápido
-
-### 1. Configurar credenciales (o auto-generar)
-Abre el archivo `.env`:
-- Si tu compañero ya tiene un correo y contraseña de `mail.tm`, ponlos ahí:
-  ```env
-  MAILTM_EMAIL=tu_correo@dominio.com
-  MAILTM_PASSWORD=tu_contraseña
-  ```
-- **O déjalos vacíos**: Si ejecutas el script con el archivo `.env` vacío, el script creará automáticamente una cuenta en Mail.tm y te mostrará el usuario y contraseña para que también puedas abrirlo en la web.
+Sistema automatizado para recopilar, archivar y analizar newsletters de marcas de **Directos moto**, **Streetwear** y **Técnica** usando la API de **Mail.tm** y GitHub Actions.
 
 ---
 
-### 2. Descargar Newsletters
-Ejecuta:
+## Estructura limpia del proyecto
+
+* [`index.html`](index.html) — Visor único (funciona tanto en GitHub Pages como en local) con búsqueda *full-text*, filtro por tipo de campaña y panel de **📊 Analítica**.
+* [`fetch_newsletters.py`](fetch_newsletters.py) — Descarga correos desde Mail.tm (con paginación y auto-confirmación de opt-in), clasifica marca/categoría/tipo de campaña y extrae el texto limpio para búsquedas.
+* [`server.py`](server.py) — Servidor local ligero (`http://localhost:8000`) con botón **↻ Sync**.
+* [`archive/`](archive/) — Repositorio único de newsletters (`email.html` + `meta.json`) e índice [`archive/index.json`](archive/index.json).
+
+---
+
+## Uso rápido
+
+### 1. Descargar o reindexar newsletters
 ```bash
 python3 fetch_newsletters.py
+# Solo re-clasificar y reindexar los correos ya archivados:
+python3 fetch_newsletters.py --reindex
 ```
-El script:
-- Se conecta a la API de Mail.tm.
-- Revisa los mensajes recibidos.
-- Detecta automáticamente la marca streetwear (remitente o asunto).
-- Guarda el HTML original, textos e imágenes en `archive/<marca>/<fecha>_<asunto>/`.
-- Actualiza el índice `archive/index.json`.
 
----
-
-### 3. Abrir el Visor Visual Swipe File
+### 2. Abrir el Visor Local
 ```bash
 python3 server.py
 ```
-Abre en tu navegador: **[http://localhost:8000](http://localhost:8000)**
-
-- Vista móvil (iPhone 390px) y de escritorio.
-- Filtro por marcas y buscador por asunto.
-- Copiar copy del asunto con un clic.
-- Botón **Sync** para descargar nuevos correos directamente desde la web.
-
----
-
-### 4. Compartir el Visor con Compañeros
-
-Tienes 3 formas muy sencillas de pasárselo a quien quieras:
-
-#### A) Enviar un archivo ZIP (Funciona offline en cualquier ordenador)
-Ejecuta:
-```bash
-python3 build_static.py
-```
-Te creará un archivo **`streetwear_swipe_file.zip`** listo para enviar por Slack, Drive o WeTransfer. Tu compañero solo tiene que descomprimirlo y hacer doble clic en `index.html`. No necesita instalar Python ni nada.
-
-#### B) En la misma red local / WiFi (Oficina o casa)
-Si tu servidor está encendido (`python3 server.py`), cualquier persona en tu misma red WiFi puede entrar desde su navegador o móvil introduciendo tu IP local:
-- `http://172.31.48.183:8000`
-
-#### C) Crear un enlace público instantáneo en vivo (Túnel)
-Si quieres pasarle un enlace web temporal a alguien que esté fuera mientras tienes el servidor abierto:
-```bash
-npx localtunnel --port 8000
-```
-Te generará una URL pública segura `https://xxxx.loca.lt` accesible desde cualquier parte del mundo.
-
+Abre **[http://localhost:8000](http://localhost:8000)** en tu navegador.
