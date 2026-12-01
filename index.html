@@ -757,6 +757,51 @@
       text-overflow: ellipsis;
     }
 
+    /* ANATOMY STRIP & CRO */
+    .anatomy-strip {
+      padding: 8px 22px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+    }
+    .anatomy-pill {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .trigger-pill {
+      background: rgba(0, 210, 133, 0.12);
+      border: 1px solid rgba(0, 210, 133, 0.28);
+      color: #5eead4;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+    }
+    .cta-chip {
+      background: rgba(255, 77, 0, 0.14);
+      border: 1px solid rgba(255, 77, 0, 0.28);
+      color: #fdba74;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+    }
+
     /* TOAST */
     .toast {
       position: fixed;
@@ -858,6 +903,8 @@
       </div>
     </div>
 
+    <div class="anatomy-strip" id="anatomyStrip" style="display: none;"></div>
+
     <!-- READER VIEW -->
     <div class="frame-container" id="frameContainer">
       <div class="empty-state" id="emptyState">
@@ -895,6 +942,38 @@
         <div class="panel-card">
           <h3>Palabras Clave en Asuntos <span>clic para buscar</span></h3>
           <div class="keywords-wrap" id="keywordsChart"></div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="panel-card">
+          <h3>Palancas de Conversión <span>% de emails que activan cada gatillo</span></h3>
+          <div id="triggersChart"></div>
+        </div>
+        <div class="panel-card">
+          <h3>CTAs Más Usados <span>copy de botones y enlaces principales</span></h3>
+          <div class="keywords-wrap" id="topCtasChart"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Anatomía de Diseño y Conversión según Objetivo <span>cómo diseñan cada tipo de mailing (clic para filtrar)</span></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Objetivo</th>
+                <th>Emails</th>
+                <th>Formato Dominante</th>
+                <th>Copy Medio</th>
+                <th>Imágenes / GIF</th>
+                <th>CTAs / Email</th>
+                <th>CTAs Más Repetidos</th>
+                <th>Palancas Activas</th>
+              </tr>
+            </thead>
+            <tbody id="croObjectiveBody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -1193,10 +1272,34 @@
       document.getElementById('previewDetails').textContent =
         `${e.brand_name || ''} • ${e.campaign_type || ''} • ${e.date || ''}`;
       document.getElementById('btnOpenFull').href = `archive/${e.html_path}`;
+      renderAnatomyStrip(e);
 
       if (window.innerWidth <= 900) {
         document.getElementById('sidebar').classList.remove('open');
       }
+    }
+
+    function renderAnatomyStrip(e) {
+      const strip = document.getElementById('anatomyStrip');
+      if (!e || workspaceMode !== 'reader') {
+        strip.style.display = 'none';
+        return;
+      }
+      const pills = [];
+      if (e.layout_style) pills.push(`<span class="anatomy-pill">📐 ${escapeHtml(e.layout_style)}</span>`);
+      if (typeof e.word_count === 'number') pills.push(`<span class="anatomy-pill">📝 ${e.word_count} palabras</span>`);
+      if (typeof e.img_count === 'number') {
+        pills.push(`<span class="anatomy-pill">🖼️ ${e.img_count} imgs${e.has_gif ? ' · <strong>GIF</strong>' : ''}</span>`);
+      }
+      if (typeof e.cta_count === 'number') {
+        const ctaSample = (e.ctas && e.ctas.length) ? `: ${e.ctas.slice(0, 2).map(c => `"${escapeHtml(c)}"`).join(', ')}` : '';
+        pills.push(`<span class="anatomy-pill">🎯 ${e.cta_count} CTAs${ctaSample}</span>`);
+      }
+      (e.triggers || []).forEach(tr => {
+        pills.push(`<span class="trigger-pill">⚡ ${escapeHtml(tr)}</span>`);
+      });
+      strip.innerHTML = pills.join('');
+      strip.style.display = pills.length ? 'flex' : 'none';
     }
 
     function setViewMode(mode) {
@@ -1216,6 +1319,7 @@
       document.getElementById('analyticsView').classList.toggle('active', !isReader);
       document.getElementById('previewMeta').style.display = (isReader && selectedEmail) ? 'block' : 'none';
       document.getElementById('previewControls').style.display = (isReader && selectedEmail) ? 'flex' : 'none';
+      document.getElementById('anatomyStrip').style.display = (isReader && selectedEmail) ? 'flex' : 'none';
 
       if (!isReader) {
         renderAnalytics(getFilteredEmails());
@@ -1387,8 +1491,100 @@
         `;
       }).join('');
 
+      renderCROAnalytics(list);
       renderWeeklyMatrix(list, brandRows);
       renderCampaignTimeline(list, brandRows);
+    }
+
+    function renderCROAnalytics(list) {
+      // 1. Triggers globales
+      const triggerNames = ['Descuento / Incentivo', 'Urgencia / Escasez', 'VIP / Exclusividad', 'Prueba Social'];
+      const triggerColors = {
+        'Descuento / Incentivo': '#f472b6',
+        'Urgencia / Escasez': '#ff4d00',
+        'VIP / Exclusividad': '#a78bfa',
+        'Prueba Social': '#00d285'
+      };
+      const trigCounts = {};
+      triggerNames.forEach(t => { trigCounts[t] = 0; });
+      const ctaMap = {};
+
+      list.forEach(e => {
+        (e.triggers || []).forEach(t => {
+          trigCounts[t] = (trigCounts[t] || 0) + 1;
+        });
+        (e.ctas || []).forEach(c => {
+          const norm = c.trim().toUpperCase();
+          if (norm) ctaMap[norm] = (ctaMap[norm] || 0) + 1;
+        });
+      });
+
+      const nTotal = Math.max(1, list.length);
+      document.getElementById('triggersChart').innerHTML = triggerNames.map(t => {
+        const cnt = trigCounts[t] || 0;
+        const pct = Math.round((cnt / nTotal) * 100);
+        return `
+          <div class="bar-row" style="cursor:default;">
+            <div class="bar-label">${escapeHtml(t)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${triggerColors[t] || 'var(--accent)'};"></div></div>
+            <div class="bar-count">${cnt} (${pct}%)</div>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Top CTAs
+      const topCtas = Object.entries(ctaMap).sort((a, b) => b[1] - a[1]).slice(0, 14);
+      document.getElementById('topCtasChart').innerHTML = topCtas.map(([txt, cnt]) =>
+        `<span class="kw-pill" data-kw="${escapeHtml(txt.toLowerCase())}" onclick="searchByKeyword(this.dataset.kw)">${escapeHtml(txt)}<span>${cnt}</span></span>`
+      ).join('') || '<p style="color:var(--text-muted);font-size:0.8rem;">Sin CTAs detectados</p>';
+
+      // 3. Anatomía de diseño y conversión según objetivo
+      const byObj = {};
+      list.forEach(e => {
+        const obj = e.campaign_type || 'Editorial / Marca';
+        if (!byObj[obj]) byObj[obj] = [];
+        byObj[obj].push(e);
+      });
+      const objRows = Object.entries(byObj).sort((a, b) => b[1].length - a[1].length);
+
+      document.getElementById('croObjectiveBody').innerHTML = objRows.map(([obj, items]) => {
+        const cnt = items.length;
+        const meta = CAMPAIGN_META[obj] || CAMPAIGN_META['Editorial / Marca'];
+
+        const styleFreq = {};
+        items.forEach(x => { const s = x.layout_style || 'Híbrido (Copy + Visual)'; styleFreq[s] = (styleFreq[s] || 0) + 1; });
+        const domStyle = Object.entries(styleFreq).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
+
+        const avgWords = Math.round(items.reduce((acc, x) => acc + (x.word_count || 0), 0) / cnt);
+        const avgImgs = (items.reduce((acc, x) => acc + (x.img_count || 0), 0) / cnt).toFixed(1);
+        const gifPct = Math.round((items.filter(x => x.has_gif).length / cnt) * 100);
+        const avgCtas = (items.reduce((acc, x) => acc + (x.cta_count || 0), 0) / cnt).toFixed(1);
+
+        const objCtas = {};
+        const objTrigs = {};
+        items.forEach(x => {
+          (x.ctas || []).forEach(c => { const k = c.trim().toUpperCase(); objCtas[k] = (objCtas[k] || 0) + 1; });
+          (x.triggers || []).forEach(t => { objTrigs[t] = (objTrigs[t] || 0) + 1; });
+        });
+        const bestCtas = Object.entries(objCtas).sort((a, b) => b[1] - a[1]).slice(0, 2)
+          .map(([k]) => `<span class="cta-chip">${escapeHtml(k)}</span>`).join('') || '<span style="color:var(--text-muted);">-</span>';
+
+        const bestTrigs = Object.entries(objTrigs).sort((a, b) => b[1] - a[1]).slice(0, 3)
+          .map(([t, tc]) => `<span class="trigger-pill">${Math.round((tc / cnt) * 100)}% ${escapeHtml(t.split(' / ')[0])}</span>`).join('') || '<span style="color:var(--text-muted);">Narrativa</span>';
+
+        return `
+          <tr class="clickable-row" data-type="${escapeHtml(obj)}" onclick="selectCampaignType(this.dataset.type); setWorkspaceMode('reader');">
+            <td><span class="type-badge ${meta.cls}">${escapeHtml(obj)}</span></td>
+            <td><strong>${cnt}</strong></td>
+            <td>${escapeHtml(domStyle)}</td>
+            <td>${avgWords} palabras</td>
+            <td>${avgImgs} imgs <span style="color:var(--text-muted);font-size:0.72rem;">(${gifPct}% GIF)</span></td>
+            <td><strong>${avgCtas}</strong></td>
+            <td>${bestCtas}</td>
+            <td>${bestTrigs}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function getISOWeekInfo(dateObj) {

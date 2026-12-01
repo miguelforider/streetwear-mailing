@@ -575,8 +575,91 @@ def fetch_all_messages(token, max_pages=10):
     return all_messages
 
 
+def extract_design_and_cro_metrics(html_body, subject, clean_text):
+    """
+    Extrae métricas de diseño y conversión de una newsletter:
+    - word_count, img_count, has_gif, cta_count, ctas (principales)
+    - layout_style ('Visual / Lookbook', 'Híbrido', 'Editorial / Texto')
+    - triggers (Descuento / Código, Urgencia / Escasez, VIP / Exclusividad, Prueba Social)
+    """
+    raw = html_body or ""
+    imgs = re.findall(r'<img[^>]+src=["\']([^"\']+)["\']', raw, re.IGNORECASE)
+    tracking_tokens = ("open?", "/trk", "track", "pixel", "beacon", "wf/open", "list-manage.com/track")
+    real_imgs = [i for i in imgs if not any(t in i.lower() for t in tracking_tokens)]
+    has_gif = any(".gif" in i.lower() for i in real_imgs)
+
+    links = re.findall(r'<a\s+[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', raw, re.IGNORECASE | re.DOTALL)
+    ignored_href = (
+        "unsubscribe", "manage_preferences", "preferences", "instagram.com", "tiktok.com",
+        "facebook.com", "youtube.com", "twitter.com", "x.com/", "pinterest.com",
+        "mailto:", "tel:", "privacy", "terms", "view-in-browser", "webversion"
+    )
+    cta_verbs = (
+        "shop", "buy", "compr", "ver ", "view ", "discover", "descubr", "early", "access",
+        "acced", "get ", "claim", "join", "únete", "unete", "want", "check", "explore",
+        "learn", "read", "watch", "enter", "entrar", "mira", "aquí", "aqui", "now", "ahora",
+        "wishlist", "regalo", "gift", "code", "password", "update"
+    )
+    ignored_cta_texts = ("view in browser", "ver en navegador", "ver en el navegador", "unsubscribe", "privacy policy")
+
+    ctas = []
+    seen_cta = set()
+    total_action_links = 0
+    for href, inner in links:
+        hl = href.lower()
+        if any(b in hl for b in ignored_href):
+            continue
+        total_action_links += 1
+        txt = re.sub(r"<[^>]+>", " ", inner)
+        txt = html_lib.unescape(re.sub(r"\s+", " ", txt)).strip()
+        if not txt:
+            alt_m = re.search(r'alt=["\']([^"\']+)["\']', inner, re.IGNORECASE)
+            if alt_m:
+                alt_txt = html_lib.unescape(alt_m.group(1)).strip()
+                if not alt_txt.lower().startswith("image of "):
+                    txt = alt_txt
+        txt_l = txt.lower()
+        if txt and 2 <= len(txt) <= 36 and txt_l not in ignored_cta_texts:
+            if any(v in txt_l for v in cta_verbs):
+                norm = txt.upper()
+                if norm not in seen_cta:
+                    seen_cta.add(norm)
+                    ctas.append(txt)
+
+    word_count = len((clean_text or "").split())
+    img_count = len(real_imgs)
+
+    if word_count >= 160 and img_count <= 8:
+        layout_style = "Editorial / Texto"
+    elif word_count <= 95 and img_count >= 6:
+        layout_style = "Visual / Lookbook"
+    else:
+        layout_style = "Híbrido (Copy + Visual)"
+
+    text_all = f"{subject or ''} {clean_text or ''}".lower()
+    triggers = []
+    if re.search(r"(\d+\s*%\s*off|\d+%\s*descuento|\bgratis\b|\bfree shipping\b|code:|c[oó]digo:|regalo|gift card)", text_all):
+        triggers.append("Descuento / Incentivo")
+    if re.search(r"(last hours|last chance|ends soon|\b24h\b|\b48h\b|\b72h\b|24 horas|48 horas|sold out|solo quedan|midnight|limited|cuenta atr[aá]s|today only)", text_all):
+        triggers.append("Urgencia / Escasez")
+    if re.search(r"(early access|password|contrase[nñ]a|\bvip\b|\bmember\b|exclusiv)", text_all):
+        triggers.append("VIP / Exclusividad")
+    if re.search(r"(best seller|most special|our picks|your favs|forbes|arrasando|sold out)", text_all):
+        triggers.append("Prueba Social")
+
+    return {
+        "word_count": word_count,
+        "img_count": img_count,
+        "has_gif": has_gif,
+        "cta_count": len(ctas) if ctas else total_action_links,
+        "ctas": ctas[:4],
+        "layout_style": layout_style,
+        "triggers": triggers,
+    }
+
+
 def enrich_item_metadata(item, html_body="", text_body=""):
-    """Normaliza marca, categoría, tipo de campaña y texto buscable de un registro."""
+    """Normaliza marca, categoría, tipo de campaña, métricas CRO y texto buscable."""
     b_slug, b_name, cat = detect_brand_and_category(
         item.get("from_name", ""), item.get("from_email", ""), item.get("subject", "")
     )
@@ -600,6 +683,8 @@ def enrich_item_metadata(item, html_body="", text_body=""):
     else:
         item.setdefault("text_preview", "")
         item.setdefault("search_text", "")
+
+    item.update(extract_design_and_cro_metrics(html_body, item.get("subject", ""), clean_text))
     return item
 
 
@@ -755,7 +840,7 @@ def fetch_all(reindex_only=False):
                 shutil.rmtree(folder, ignore_errors=True)
             print(f"  [-] Eliminado correo de confirmación residual: {item.get('subject')}")
         else:
-            if reindex_only or "campaign_type" not in item or "search_text" not in item:
+            if reindex_only or "campaign_type" not in item or "search_text" not in item or "triggers" not in item:
                 enrich_item_metadata(item)
             else:
                 b_slug, b_name, cat = detect_brand_and_category(
