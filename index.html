@@ -649,6 +649,114 @@
     .kw-pill:hover { border-color: var(--accent); color: var(--accent); }
     .kw-pill span { color: var(--text-muted); margin-left: 4px; font-size: 0.7rem; }
 
+    /* WEEKLY MATRIX */
+    .wk-th { text-align: center !important; white-space: nowrap; }
+    .wk-th small { display: block; font-size: 0.63rem; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+    .wk-cell {
+      text-align: center;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 6px 8px;
+      min-width: 44px;
+      display: inline-block;
+      font-size: 0.78rem;
+    }
+    .wk-v0 { color: #475569; background: transparent; }
+    .wk-v1 { color: #cbd5e1; background: rgba(148, 163, 184, 0.12); }
+    .wk-v2 { color: #93c5fd; background: rgba(76, 139, 245, 0.18); }
+    .wk-v3 { color: #fdba74; background: rgba(255, 77, 0, 0.22); }
+    .wk-v4 { color: #fff; background: rgba(255, 77, 0, 0.65); }
+
+    /* CAMPAIGN TIMELINE */
+    .timeline-toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .timeline-list {
+      position: relative;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tl-item:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+    .tl-dot {
+      position: absolute;
+      left: -20px;
+      top: 15px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--card);
+    }
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .tl-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tl-date {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .tl-gap {
+      font-size: 0.68rem;
+      color: var(--moto);
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .tl-subject {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .tl-preview {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     /* TOAST */
     .toast {
       position: fixed;
@@ -791,6 +899,11 @@
       </div>
 
       <div class="panel-card">
+        <h3>Volumen Semanal por Marca <span>envíos por semana (Lun → Dom)</span></h3>
+        <div class="table-wrap" id="weeklyMatrixWrap"></div>
+      </div>
+
+      <div class="panel-card">
         <h3>Comparativa por Marca <span>clic en una fila para filtrar</span></h3>
         <div class="table-wrap">
           <table>
@@ -811,6 +924,12 @@
           </table>
         </div>
       </div>
+
+      <div class="panel-card">
+        <h3>Flujo Cronológico de Campañas <span>orden de inicio → drop → post-drop (clic para abrir correo)</span></h3>
+        <div class="timeline-toolbar" id="timelineToolbar"></div>
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
     </section>
   </main>
 
@@ -824,6 +943,7 @@
     let selectedEmail = null;
     let workspaceMode = 'reader';
     let isLocalServer = false;
+    let timelineBrand = null;
 
     const CAMPAIGN_META = {
       'Welcome': { label: '👋 Welcome', cls: 'type-welcome', color: '#00d285' },
@@ -1264,6 +1384,163 @@
             <td>${bAvgLen} chars</td>
             <td>${escapeHtml(mainType)}</td>
           </tr>
+        `;
+      }).join('');
+
+      renderWeeklyMatrix(list, brandRows);
+      renderCampaignTimeline(list, brandRows);
+    }
+
+    function getISOWeekInfo(dateObj) {
+      const d = new Date(Date.UTC(dateObj.getUTCFullYear(), dateObj.getUTCMonth(), dateObj.getUTCDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      const monday = new Date(Date.UTC(dateObj.getUTCFullYear(), dateObj.getUTCMonth(), dateObj.getUTCDate()));
+      monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+      const sunday = new Date(monday);
+      sunday.setUTCDate(sunday.getUTCDate() + 6);
+      const fmt = x => `${String(x.getUTCDate()).padStart(2,'0')}/${String(x.getUTCMonth()+1).padStart(2,'0')}`;
+      return {
+        key: `${d.getUTCFullYear()}-S${String(weekNo).padStart(2,'0')}`,
+        shortLabel: `S${String(weekNo).padStart(2,'0')}`,
+        range: `${fmt(monday)}–${fmt(sunday)}`
+      };
+    }
+
+    function renderWeeklyMatrix(list, brandRows) {
+      const wrap = document.getElementById('weeklyMatrixWrap');
+      if (!list.length) {
+        wrap.innerHTML = '<p style="color:var(--text-muted);font-size:0.8rem;">Sin datos</p>';
+        return;
+      }
+      const weekMeta = {};
+      const counts = {};
+      list.forEach(e => {
+        const dt = new Date((e.date || '').replace(' ', 'T') + 'Z');
+        if (isNaN(dt)) return;
+        const wk = getISOWeekInfo(dt);
+        weekMeta[wk.key] = wk;
+        const b = e.brand_name || e.brand || 'General';
+        if (!counts[b]) counts[b] = {};
+        counts[b][wk.key] = (counts[b][wk.key] || 0) + 1;
+      });
+      const weekKeys = Object.keys(weekMeta).sort();
+      const maxDateMs = Math.max(...list.map(e => new Date((e.date || '').replace(' ', 'T') + 'Z').getTime()).filter(Boolean));
+
+      const headerCols = weekKeys.map(k =>
+        `<th class="wk-th">${weekMeta[k].shortLabel}<small>${weekMeta[k].range}</small></th>`
+      ).join('');
+
+      const rowsHtml = brandRows.map(([b, items]) => {
+        const bDates = items.map(x => new Date((x.date || '').replace(' ', 'T') + 'Z').getTime()).filter(Boolean);
+        const firstMs = Math.min(...bDates);
+        const activeWeeks = Math.max(1, (maxDateMs - firstMs) / (86400000 * 7));
+        const avg = (items.length / activeWeeks).toFixed(1);
+
+        const cells = weekKeys.map(k => {
+          const val = counts[b]?.[k] || 0;
+          const cls = val === 0 ? 'wk-v0' : val <= 2 ? 'wk-v1' : val <= 3 ? 'wk-v2' : val <= 5 ? 'wk-v3' : 'wk-v4';
+          return `<td style="text-align:center;"><span class="wk-cell ${cls}">${val}</span></td>`;
+        }).join('');
+
+        return `
+          <tr class="clickable-row" data-brand="${escapeHtml(b)}" onclick="selectBrand(this.dataset.brand); setWorkspaceMode('reader');">
+            <td><strong>${escapeHtml(b)}</strong></td>
+            ${cells}
+            <td style="text-align:center;"><strong>${items.length}</strong></td>
+            <td style="text-align:center;color:var(--text-muted);">${avg}/sem</td>
+          </tr>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Marca</th>
+              ${headerCols}
+              <th style="text-align:center;">Total</th>
+              <th style="text-align:center;">Media / sem</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function formatGap(prevDate, currDate) {
+      if (!prevDate || !currDate) return 'Inicio';
+      const diffHours = Math.round((currDate - prevDate) / 3600000);
+      if (diffHours < 1) return 'Misma hora';
+      if (diffHours < 24) return `+${diffHours}h`;
+      const diffDays = Math.round(diffHours / 24);
+      return diffDays === 1 ? '+1 día' : `+${diffDays} días`;
+    }
+
+    function selectTimelineBrand(brand) {
+      timelineBrand = brand;
+      renderAnalytics(getFilteredEmails());
+    }
+
+    function selectEmailById(id) {
+      const found = emails.find(e => e.id === id);
+      if (found) selectEmail(found);
+    }
+
+    function renderCampaignTimeline(list, brandRows) {
+      const toolbar = document.getElementById('timelineToolbar');
+      const container = document.getElementById('timelineList');
+      if (!list.length) {
+        toolbar.innerHTML = '';
+        container.innerHTML = '<p style="color:var(--text-muted);font-size:0.8rem;">Sin correos para mostrar.</p>';
+        return;
+      }
+
+      const availableBrands = brandRows.map(([b]) => b);
+      if (currentBrand !== 'all') {
+        timelineBrand = currentBrand;
+      } else if (!timelineBrand || (timelineBrand !== 'all' && !availableBrands.includes(timelineBrand))) {
+        timelineBrand = availableBrands[0];
+      }
+
+      toolbar.innerHTML = [
+        ...availableBrands.map(b => {
+          const cnt = brandRows.find(r => r[0] === b)?.[1].length || 0;
+          return `<div class="chip ${timelineBrand === b ? 'active' : ''}" data-brand="${escapeHtml(b)}" onclick="selectTimelineBrand(this.dataset.brand)">${escapeHtml(b)} (${cnt})</div>`;
+        }),
+        `<div class="chip ${timelineBrand === 'all' ? 'active' : ''}" onclick="selectTimelineBrand('all')">Todas (${list.length})</div>`
+      ].join('');
+
+      const targetItems = (timelineBrand === 'all' ? list : list.filter(e => (e.brand_name || e.brand) === timelineBrand))
+        .slice()
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      let prevDate = null;
+      container.innerHTML = targetItems.map(e => {
+        const dt = new Date((e.date || '').replace(' ', 'T') + 'Z');
+        const validDt = !isNaN(dt) ? dt : null;
+        const gapLabel = formatGap(prevDate, validDt);
+        if (validDt) prevDate = validDt;
+
+        const ct = e.campaign_type || 'Editorial / Marca';
+        const ctMeta = CAMPAIGN_META[ct] || CAMPAIGN_META['Editorial / Marca'];
+        const brandLabel = timelineBrand === 'all' ? `<strong>${escapeHtml(e.brand_name || '')}</strong> · ` : '';
+
+        return `
+          <div class="tl-item" data-id="${escapeHtml(e.id)}" onclick="selectEmailById(this.dataset.id)">
+            <span class="tl-dot" style="background:${ctMeta.color};"></span>
+            <div class="tl-top">
+              <div class="tl-left">
+                <span class="tl-date">${escapeHtml(e.date || '')}</span>
+                <span class="tl-gap">${escapeHtml(gapLabel)}</span>
+                <span class="type-badge ${ctMeta.cls}">${escapeHtml(ct)}</span>
+              </div>
+            </div>
+            <div class="tl-subject">${brandLabel}${escapeHtml(e.subject || '(Sin Asunto)')}</div>
+            <div class="tl-preview">${escapeHtml(e.text_preview || '')}</div>
+          </div>
         `;
       }).join('');
     }
