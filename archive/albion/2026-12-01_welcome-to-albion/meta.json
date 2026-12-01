@@ -1,0 +1,31 @@
+{
+  "id": "6b0ebd4cf603c210114df1c4",
+  "brand": "albion",
+  "brand_name": "Albion",
+  "category": "Técnica",
+  "subject": "Welcome to ALBION",
+  "from_name": "ALBION",
+  "from_email": "info@albioncycling.com",
+  "to": "streetwear_moto_8asc@maxxspace.com",
+  "date": "2026-12-01 12:27:53",
+  "folder": "albion/2026-12-01_welcome-to-albion",
+  "html_path": "albion/2026-12-01_welcome-to-albion/email.html",
+  "campaign_type": "Welcome",
+  "text_preview": "Your 10% welcome code enclosed WELCOME TO ALBION Thanks for signing up to the Albion mailing list. Here is your exclusive discount code for 10% off your first full price order*, valid for 30 days. XDMQ72X4 SHOP NOW COMFO",
+  "search_text": "your 10% welcome code enclosed welcome to albion thanks for signing up to the albion mailing list. here is your exclusive discount code for 10% off your first full price order*, valid for 30 days. xdmq72x4 shop now comfort as the temperature drops the abr1 pocket bib shorts have been a bestselling part of the albion range for several seasons, with the latest thermal version featuring brushed-back fleece thermoroubaix 3.0 fabric for warmth and comfort in colder conditions. shop men shop women need some inspiration? from the cambrian mountains to riding around the world, explore the albion log to inspire your next ride. explore the log *please note: the welcome 10% discount is not available to stack with other promotions and bundles. www.albioncycling.com instagram facebook strava youtube manage preferences or unsubscribe copyright © 2026 albion cycling",
+  "word_count": 136,
+  "img_count": 6,
+  "has_gif": true,
+  "cta_count": 4,
+  "ctas": [
+    "SHOP NOW",
+    "SHOP MEN",
+    "SHOP WOMEN",
+    "EXPLORE THE LOG"
+  ],
+  "layout_style": "Híbrido (Copy + Visual)",
+  "triggers": [
+    "Descuento / Incentivo",
+    "VIP / Exclusividad"
+  ]
+}

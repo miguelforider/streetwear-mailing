@@ -13,6 +13,7 @@ import re
 import shutil
 import string
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -75,6 +76,33 @@ BRAND_MAP = {
     "tucano urbano": ("Tucano Urbano", "Directos moto"),
     "wildust": ("Wildust", "Directos moto"),
     "wildust sisters": ("Wildust", "Directos moto"),
+    "aether": ("Aether Apparel", "Directos moto"),
+    "aetherapparel": ("Aether Apparel", "Directos moto"),
+    "aether apparel": ("Aether Apparel", "Directos moto"),
+    "ageofglory": ("Age of Glory", "Directos moto"),
+    "ageofglorygarments": ("Age of Glory", "Directos moto"),
+    "age of glory": ("Age of Glory", "Directos moto"),
+    "bikeshed": ("Bike Shed", "Directos moto"),
+    "bikeshedmoto": ("Bike Shed", "Directos moto"),
+    "bike shed": ("Bike Shed", "Directos moto"),
+    "biltwell": ("Biltwell", "Directos moto"),
+    "biltwellinc": ("Biltwell", "Directos moto"),
+    "bycity": ("By City", "Directos moto"),
+    "by city": ("By City", "Directos moto"),
+    "goldtop": ("Goldtop", "Directos moto"),
+    "hedon": ("Hedon", "Directos moto"),
+    "janemotorcycles": ("Jane Motorcycles", "Directos moto"),
+    "jane motorcycles": ("Jane Motorcycles", "Directos moto"),
+    "klim": ("Klim", "Directos moto"),
+    "kriega": ("Kriega", "Directos moto"),
+    "malle": ("Malle London", "Directos moto"),
+    "mallelondon": ("Malle London", "Directos moto"),
+    "malle london": ("Malle London", "Directos moto"),
+    "mosko": ("Mosko Moto", "Directos moto"),
+    "moskomoto": ("Mosko Moto", "Directos moto"),
+    "mosko moto": ("Mosko Moto", "Directos moto"),
+    "rolandsands": ("Roland Sands Design", "Directos moto"),
+    "roland sands": ("Roland Sands Design", "Directos moto"),
 
     # Streetwear
     "aime": ("Aimé Leon Dore", "Streetwear"),
@@ -174,6 +202,39 @@ BRAND_MAP = {
     "vuori": ("Vuori", "Técnica"),
     "vuoriclothing": ("Vuori", "Técnica"),
     "vuori clothing": ("Vuori", "Técnica"),
+    "66north": ("66°North", "Técnica"),
+    "66°north": ("66°North", "Técnica"),
+    "66 north": ("66°North", "Técnica"),
+    "albion": ("Albion", "Técnica"),
+    "albioncycling": ("Albion", "Técnica"),
+    "andwander": ("and Wander", "Técnica"),
+    "and wander": ("and Wander", "Técnica"),
+    "bandit": ("Bandit Running", "Técnica"),
+    "banditrunning": ("Bandit Running", "Técnica"),
+    "bandit running": ("Bandit Running", "Técnica"),
+    "cafeducycliste": ("Café du Cycliste", "Técnica"),
+    "cafe du cycliste": ("Café du Cycliste", "Técnica"),
+    "café du cycliste": ("Café du Cycliste", "Técnica"),
+    "cpcompany": ("C.P. Company", "Técnica"),
+    "c.p. company": ("C.P. Company", "Técnica"),
+    "cp company": ("C.P. Company", "Técnica"),
+    "goldwin": ("Goldwin", "Técnica"),
+    "goldwin-global": ("Goldwin", "Técnica"),
+    "gorewear": ("Gorewear", "Técnica"),
+    "klattermusen": ("Klättermusen", "Técnica"),
+    "klättermusen": ("Klättermusen", "Técnica"),
+    "krakatau": ("Krakatau", "Técnica"),
+    "krakatauwear": ("Krakatau", "Técnica"),
+    "maap": ("MAAP", "Técnica"),
+    "peakperformance": ("Peak Performance", "Técnica"),
+    "peak performance": ("Peak Performance", "Técnica"),
+    "roa-hiking": ("ROA Hiking", "Técnica"),
+    "roa hiking": ("ROA Hiking", "Técnica"),
+    "salomon": ("Salomon", "Técnica"),
+    "stoneisland": ("Stone Island", "Técnica"),
+    "stone island": ("Stone Island", "Técnica"),
+    "tracksmith": ("Tracksmith", "Técnica"),
+    "veilance": ("Veilance", "Técnica"),
 }
 
 
@@ -190,8 +251,8 @@ def load_env():
     return env
 
 
-def api_request(endpoint, method="GET", data=None, token=None):
-    """Realiza peticiones HTTP a la API de Mail.tm."""
+def api_request(endpoint, method="GET", data=None, token=None, retries=4):
+    """Realiza peticiones HTTP a la API de Mail.tm con reintentos ante rate-limit (429)."""
     url = f"{API_BASE}{endpoint}"
     headers = {
         "User-Agent": "Mozilla/5.0 (StreetwearNewsletterArchiver/1.0)",
@@ -205,18 +266,25 @@ def api_request(endpoint, method="GET", data=None, token=None):
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
-    req = urllib.request.Request(url, data=encoded_data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            content = resp.read().decode("utf-8")
-            if content:
-                return json.loads(content)
-            return {}
-    except urllib.error.HTTPError as e:
-        error_body = e.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"HTTP {e.code} en {endpoint}: {error_body}")
-    except Exception as e:
-        raise RuntimeError(f"Error de conexión en {endpoint}: {e}")
+    for attempt in range(retries):
+        req = urllib.request.Request(url, data=encoded_data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                content = resp.read().decode("utf-8")
+                if content:
+                    return json.loads(content)
+                return {}
+        except urllib.error.HTTPError as e:
+            error_body = e.read().decode("utf-8", errors="replace")
+            if e.code == 429 and attempt < retries - 1:
+                time.sleep(1.2 * (attempt + 1))
+                continue
+            raise RuntimeError(f"HTTP {e.code} en {endpoint}: {error_body}")
+        except Exception as e:
+            if attempt < retries - 1:
+                time.sleep(1.0)
+                continue
+            raise RuntimeError(f"Error de conexión en {endpoint}: {e}")
 
 
 def slugify(text, max_length=50):
@@ -325,8 +393,15 @@ def extract_and_click_confirmation_link(html_body, text_body=""):
             continue
 
         # Comprobar si el texto o el link indica confirmación
-        is_confirm_text = any(word in clean_text for word in ["confirm", "confirma", "verify", "verificar", "bestätigen", "activate", "activar", "yes, subscribe", "sí, suscribirme", "yes, sign me up", "click here to confirm"])
-        is_confirm_url = any(word in href_lower for word in ["confirm", "verification", "optin", "double_opt_in", "/r/ldb/", "token=", "activate"])
+        is_confirm_text = any(word in clean_text for word in [
+            "confirm", "confirma", "verify", "verificar", "bestätigen", "activate", "activar",
+            "yes, subscribe", "yes, i want to subscribe", "i want to subscribe",
+            "sí, suscribirme", "yes, sign me up", "click here to confirm", "suscribir"
+        ])
+        is_confirm_url = any(word in href_lower for word in [
+            "confirm", "verification", "optin", "opt=", "double_opt_in", "/r/ldb/",
+            "/subscriptions/subscribed", "token=", "activate"
+        ])
 
         if is_confirm_text or is_confirm_url:
             urls_found.append(href)
@@ -336,7 +411,7 @@ def extract_and_click_confirmation_link(html_body, text_body=""):
         raw_urls = re.findall(r'https?://[^\s<>"\']+', text_body)
         for u in raw_urls:
             u_lower = u.lower()
-            if any(word in u_lower for word in ["confirm", "verify", "optin", "activate", "token="]):
+            if any(word in u_lower for word in ["confirm", "verify", "optin", "opt=", "/subscriptions/subscribed", "activate", "token="]):
                 if not any(bad in u_lower for bad in ["unsubscribe", "privacy", "terms"]):
                     urls_found.append(u)
 
@@ -738,6 +813,7 @@ def fetch_all(reindex_only=False):
                 continue
 
             try:
+                time.sleep(0.4)
                 detail = api_request(f"/messages/{msg_id}", token=token)
             except Exception as e:
                 print(f"[!] Error al descargar mensaje {msg_id}: {e}")

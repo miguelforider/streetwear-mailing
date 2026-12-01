@@ -1,0 +1,27 @@
+{
+  "id": "6b0ebc78b68735ed9552e1d5",
+  "brand": "aether-apparel",
+  "brand_name": "Aether Apparel",
+  "category": "Directos moto",
+  "subject": "Welcome to AETHER!",
+  "from_name": "AETHER Apparel",
+  "from_email": "hello@aetherapparel.com",
+  "to": "streetwear_moto_8asc@maxxspace.com",
+  "date": "2026-12-01 12:24:22",
+  "folder": "aether-apparel/2026-12-01_welcome-to-aether",
+  "html_path": "aether-apparel/2026-12-01_welcome-to-aether/email.html",
+  "campaign_type": "Welcome",
+  "text_preview": "Thanks for joining our email list.",
+  "search_text": "thanks for joining our email list.",
+  "word_count": 6,
+  "img_count": 24,
+  "has_gif": true,
+  "cta_count": 3,
+  "ctas": [
+    "Explore Aether",
+    "Explore Men",
+    "Explore Women"
+  ],
+  "layout_style": "Visual / Lookbook",
+  "triggers": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "6b0edfbb4139610422cdbc8e",
+  "brand": "jane-motorcycles",
+  "brand_name": "Jane Motorcycles",
+  "category": "Directos moto",
+  "subject": "Welcome! Here's 10% off your first order.",
+  "from_name": "JANE Motorcycles",
+  "from_email": "info@janemotorcycles.com",
+  "to": "streetwear_moto_8asc@maxxspace.com",
+  "date": "2026-12-01 14:54:49",
+  "folder": "jane-motorcycles/2026-12-01_welcome-heres-10-off-your-first-order",
+  "html_path": "jane-motorcycles/2026-12-01_welcome-heres-10-off-your-first-order/email.html",
+  "campaign_type": "Welcome",
+  "text_preview": "Grab your 10% off code now! Welcome to the JANE Motorcycles family! Hey there, we're glad you're here! So, what can you expect that now you're an insider? Exciting product announcements Exclusive deals and promotions Con",
+  "search_text": "grab your 10% off code now! welcome to the jane motorcycles family! hey there, we're glad you're here! so, what can you expect that now you're an insider? exciting product announcements exclusive deals and promotions content and recommendations we'll customize just for you! we save the very best for those that want to stay in the know. ⭐use code welcomez3nflhvl for 10% off your first purchase*⭐ shop now *sale items excluded here are a few trending items hand-picked just for you: no longer want to receive these emails? unsubscribe. jane motorcycles 396 wythe ave. brooklyn, new york 11249",
+  "word_count": 98,
+  "img_count": 10,
+  "has_gif": false,
+  "cta_count": 1,
+  "ctas": [
+    "Shop Now"
+  ],
+  "layout_style": "Híbrido (Copy + Visual)",
+  "triggers": [
+    "Descuento / Incentivo",
+    "VIP / Exclusividad"
+  ]
+}

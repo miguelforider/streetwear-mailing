@@ -802,6 +802,44 @@
       margin: 2px 3px 2px 0;
     }
 
+    /* LAUNCH RADAR SWIMLANE */
+    .radar-legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+    .radar-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .radar-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+      min-width: 72px;
+    }
+    .radar-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.12s;
+    }
+    .radar-dot:hover { transform: scale(1.18); border-color: #fff; }
+    .radar-dot.is-drop {
+      box-shadow: 0 0 0 1px rgba(76, 139, 245, 0.5);
+    }
+
     /* TOAST */
     .toast {
       position: fixed;
@@ -975,6 +1013,19 @@
             <tbody id="croObjectiveBody"></tbody>
           </table>
         </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Radar de Lanzamientos y Motivos de Envío <span>de un plumazo: cuándo sacan producto vs. por qué envían cada semana (clic en cada icono para abrir)</span></h3>
+        <div class="radar-legend">
+          <span class="radar-legend-item"><span class="radar-dot is-drop" style="background:rgba(76,139,245,0.25);">🚀</span> Producto / Drop</span>
+          <span class="radar-legend-item"><span class="radar-dot" style="background:rgba(167,139,250,0.22);">🔒</span> Pre-drop / Hype</span>
+          <span class="radar-legend-item"><span class="radar-dot" style="background:rgba(244,114,182,0.22);">🏷️</span> Promo / Black Friday</span>
+          <span class="radar-legend-item"><span class="radar-dot" style="background:rgba(148,163,184,0.2);">📖</span> Editorial / Sin drop</span>
+          <span class="radar-legend-item"><span class="radar-dot" style="background:rgba(0,210,133,0.2);">👋</span> Welcome</span>
+          <span class="radar-legend-item"><span class="radar-dot" style="background:rgba(229,169,60,0.22);">🛒</span> Recordatorio</span>
+        </div>
+        <div class="table-wrap" id="launchRadarWrap"></div>
       </div>
 
       <div class="panel-card">
@@ -1492,8 +1543,92 @@
       }).join('');
 
       renderCROAnalytics(list);
+      renderLaunchRadar(list, brandRows);
       renderWeeklyMatrix(list, brandRows);
       renderCampaignTimeline(list, brandRows);
+    }
+
+    function renderLaunchRadar(list, brandRows) {
+      const wrap = document.getElementById('launchRadarWrap');
+      if (!list.length) {
+        wrap.innerHTML = '<p style="color:var(--text-muted);font-size:0.8rem;">Sin datos</p>';
+        return;
+      }
+      const iconMap = {
+        'Drop / Producto': { icon: '🚀', bg: 'rgba(76,139,245,0.25)', drop: true },
+        'Early Access / Hype': { icon: '🔒', bg: 'rgba(167,139,250,0.22)', drop: false },
+        'Promo / Black Friday': { icon: '🏷️', bg: 'rgba(244,114,182,0.22)', drop: false },
+        'Editorial / Marca': { icon: '📖', bg: 'rgba(148,163,184,0.2)', drop: false },
+        'Welcome': { icon: '👋', bg: 'rgba(0,210,133,0.2)', drop: false },
+        'Recordatorio': { icon: '🛒', bg: 'rgba(229,169,60,0.22)', drop: false },
+      };
+
+      const weekMeta = {};
+      const cells = {};
+      list.forEach(e => {
+        const dt = new Date((e.date || '').replace(' ', 'T') + 'Z');
+        if (isNaN(dt)) return;
+        const wk = getISOWeekInfo(dt);
+        weekMeta[wk.key] = wk;
+        const b = e.brand_name || e.brand || 'General';
+        if (!cells[b]) cells[b] = {};
+        if (!cells[b][wk.key]) cells[b][wk.key] = [];
+        cells[b][wk.key].push(e);
+      });
+      const weekKeys = Object.keys(weekMeta).sort();
+      const headerCols = weekKeys.map(k =>
+        `<th class="wk-th">${weekMeta[k].shortLabel}<small>${weekMeta[k].range}</small></th>`
+      ).join('');
+
+      const rowsHtml = brandRows.map(([b, items]) => {
+        const drops = items
+          .filter(x => x.campaign_type === 'Drop / Producto')
+          .sort((x, y) => (x.date || '').localeCompare(y.date || ''));
+        let dropCadence = 'Sin drops aún';
+        if (drops.length === 1) {
+          dropCadence = '1 lanzamiento';
+        } else if (drops.length >= 2) {
+          const d0 = new Date((drops[0].date || '').replace(' ', 'T') + 'Z').getTime();
+          const dN = new Date((drops[drops.length - 1].date || '').replace(' ', 'T') + 'Z').getTime();
+          const avgGap = Math.max(1, Math.round(((dN - d0) / 86400000) / (drops.length - 1)));
+          dropCadence = `${drops.length} drops (cada ~${avgGap}d)`;
+        }
+
+        const wkTds = weekKeys.map(k => {
+          const wkItems = (cells[b]?.[k] || []).slice().sort((x, y) => (x.date || '').localeCompare(y.date || ''));
+          if (!wkItems.length) {
+            return `<td style="text-align:center;color:#334155;">·</td>`;
+          }
+          const dots = wkItems.map(item => {
+            const ct = item.campaign_type || 'Editorial / Marca';
+            const meta = iconMap[ct] || iconMap['Editorial / Marca'];
+            const tip = `${(item.date || '').slice(0, 10)} · ${ct}: ${item.subject || ''}`;
+            return `<span class="radar-dot ${meta.drop ? 'is-drop' : ''}" style="background:${meta.bg};" title="${escapeHtml(tip)}" data-id="${escapeHtml(item.id)}" onclick="selectEmailById(this.dataset.id)">${meta.icon}</span>`;
+          }).join('');
+          return `<td><div class="radar-dots">${dots}</div></td>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(b)}</strong></td>
+            ${wkTds}
+            <td style="white-space:nowrap;font-size:0.75rem;color:var(--text-muted);">${escapeHtml(dropCadence)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Marca</th>
+              ${headerCols}
+              <th>Cadencia Drops</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
     }
 
     function renderCROAnalytics(list) {
