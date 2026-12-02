@@ -1,5 +1,28 @@
 [
   {
+    "id": "6b0ee797f603c210114ed5f4",
+    "brand": "tracksmith",
+    "brand_name": "Tracksmith",
+    "category": "Técnica",
+    "subject": "Can we text you?",
+    "from_name": "Tracksmith",
+    "from_email": "support@tracksmith.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-01 15:28:21",
+    "folder": "tracksmith/2026-12-01_can-we-text-you",
+    "html_path": "tracksmith/2026-12-01_can-we-text-you/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "The quickest way to stay in the loop. What's the quickest way to stay in the loop on Tracksmith news? Sign up for text to be on the inside lane for product launches, events, editorials and more. SIGN UP CONTACT US RETURN",
+    "search_text": "the quickest way to stay in the loop. what's the quickest way to stay in the loop on tracksmith news? sign up for text to be on the inside lane for product launches, events, editorials and more. sign up contact us returns view in browser privacy policy unsubscribe view in browser privacy policy unsubscribe 285 newbury street boston, ma 02115",
+    "word_count": 60,
+    "img_count": 11,
+    "has_gif": false,
+    "cta_count": 19,
+    "ctas": [],
+    "layout_style": "Visual / Lookbook",
+    "triggers": []
+  },
+  {
     "id": "6b0edfbb4139610422cdbc8e",
     "brand": "jane-motorcycles",
     "brand_name": "Jane Motorcycles",
