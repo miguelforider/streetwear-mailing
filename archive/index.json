@@ -1,5 +1,113 @@
 [
   {
+    "id": "6b15752b6b6a99cbf9b9e9c4",
+    "brand": "scuffers",
+    "brand_name": "Scuffers",
+    "category": "Streetwear",
+    "subject": "Gifts, sorted.",
+    "from_name": "Scuffers",
+    "from_email": "help@scuffers.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-06 14:45:58",
+    "folder": "scuffers/2026-12-06_gifts-sorted",
+    "html_path": "scuffers/2026-12-06_gifts-sorted/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "For them. Or, honestly, for you. SHOP NOW Worldwide shippingLearn more Discover allStores Easy returns & exchangesLearn more No longer want to receive these emails? Unsubscribe Worldwide shippingLearn moreDiscover allSto",
+    "search_text": "for them. or, honestly, for you. shop now worldwide shippinglearn more discover allstores easy returns & exchangeslearn more no longer want to receive these emails? unsubscribe worldwide shippinglearn morediscover allstoreseasy returns & exchangeslearn more no longer want to receive these emails? unsubscribe.",
+    "word_count": 42,
+    "img_count": 30,
+    "has_gif": false,
+    "cta_count": 2,
+    "ctas": [
+      "SHOP NOW",
+      "Learn more"
+    ],
+    "layout_style": "Visual / Lookbook",
+    "triggers": []
+  },
+  {
+    "id": "6b15253006941348f2fbd690",
+    "brand": "pas-normal-studios",
+    "brand_name": "Pas Normal Studios",
+    "category": "Técnica",
+    "subject": "Your welcome code is still available",
+    "from_name": "Pas Normal Studios",
+    "from_email": "noreply@pasnormalstudios.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-06 09:04:46",
+    "folder": "pas-normal-studios/2026-12-06_your-welcome-code-is-still-available",
+    "html_path": "pas-normal-studios/2026-12-06_your-welcome-code-is-still-available/email.html",
+    "campaign_type": "Welcome",
+    "text_preview": "-10% on your first Pas Normal Studios order. Your welcome code is still available Your welcome code is still available Your welcome code is still available. Use NL10-NVFSVSMNJCN to receive 10% off your first order and ex",
+    "search_text": "-10% on your first pas normal studios order. your welcome code is still available your welcome code is still available your welcome code is still available. use nl10-nvfsvsmnjcn to receive 10% off your first order and explore pieces built for the rhythm of riding, racing, and the hours around the ride. *valid only on full-price items and cannot be applied to limited-edition (tko and collabs), bundles, sale items, or combined with other vouchers. shop now a kit to begin with a kit to begin with build your first pas normal studios kit with pieces made for training, speed and distance. find your pieces pas normal studios århusgade 126 2150 nordhavn denmark support@pasnormalstudios.com instagram youtube facebook strava to stop receiving this newsletter in the future feel free to unsubscribe. © pas normal studios 2026",
+    "word_count": 133,
+    "img_count": 8,
+    "has_gif": false,
+    "cta_count": 1,
+    "ctas": [
+      "SHOP NOW"
+    ],
+    "layout_style": "Híbrido (Copy + Visual)",
+    "triggers": [
+      "Descuento / Incentivo",
+      "Urgencia / Escasez"
+    ]
+  },
+  {
+    "id": "6b15242974484da1bd49c98a",
+    "brand": "klättermusen",
+    "brand_name": "Klättermusen",
+    "category": "Técnica",
+    "subject": "Bestselling Mountain Essentials",
+    "from_name": "Klättermusen",
+    "from_email": "news@mail.klattermusen.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-06 09:00:22",
+    "folder": "klättermusen/2026-12-06_bestselling-mountain-essentials",
+    "html_path": "klättermusen/2026-12-06_bestselling-mountain-essentials/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "Discover the layers and accessories chosen for days in the mountains. Order by 17 December for Christmas delivery. Extended returns until 15 January. MEN’S WOMEN’S GIFTS Mountain-Ready Favourites From soft accessories an",
+    "search_text": "discover the layers and accessories chosen for days in the mountains. order by 17 december for christmas delivery. extended returns until 15 january. men’s women’s gifts mountain-ready favourites from soft accessories and dependable everyday layers to technical insulation and mountain-ready protection, these are the styles currently leading the way. men’s bestsellers women’s bestsellers men’s women’s accessories contact delivery warranty © klättermusen ab, all rights reserved. årevägen 58, 837 52, åre, sweden follow us instagram · tiktok · strava unsubscribe from our newsletter view in browser",
+    "word_count": 85,
+    "img_count": 15,
+    "has_gif": false,
+    "cta_count": 2,
+    "ctas": [
+      "GIFTS",
+      "ACCESSORIES"
+    ],
+    "layout_style": "Visual / Lookbook",
+    "triggers": []
+  },
+  {
+    "id": "6b150e600b0ef81791c30249",
+    "brand": "albion",
+    "brand_name": "Albion",
+    "category": "Técnica",
+    "subject": "Gifts for the Adventure Rider",
+    "from_name": "ALBION",
+    "from_email": "info@albioncycling.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-06 07:27:23",
+    "folder": "albion/2026-12-06_gifts-for-the-adventure-rider",
+    "html_path": "albion/2026-12-06_gifts-for-the-adventure-rider/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "Free express shipping from €150/$200 GIFTS FOR ADVENTURE RIDERS For those who feel most at home on the road. Cargo capacity, multi-day comfort and adaptable layers for a life lived by bike. Shop with free express shippin",
+    "search_text": "free express shipping from €150/$200 gifts for adventure riders for those who feel most at home on the road. cargo capacity, multi-day comfort and adaptable layers for a life lived by bike. shop with free express shipping on all orders over €150/$200 until christmas, plus extended 60-day returns for peace of mind. stay outside for longer. shop gift guide unisex zoa rain shell (orange) shop now primaloft active evolve gaiter (peat) shop now merino socks (charcoal) shop now unisex primaloft active evolve hoodie (graphite) shop now give the gift of choice still not sure what to get the rider in your life? give them the freedom to choose their next adventure with an albion gift card. gift card shop now www.albioncycling.com instagram facebook strava youtube manage preferences or unsubscribe copyright © 2026 albion cycling",
+    "word_count": 134,
+    "img_count": 10,
+    "has_gif": true,
+    "cta_count": 2,
+    "ctas": [
+      "SHOP GIFT GUIDE",
+      "SHOP NOW"
+    ],
+    "layout_style": "Híbrido (Copy + Visual)",
+    "triggers": [
+      "Descuento / Incentivo"
+    ]
+  },
+  {
     "id": "6b1452a79490f37e3c8cdcb5",
     "brand": "arcteryx",
     "brand_name": "Arc'teryx",
