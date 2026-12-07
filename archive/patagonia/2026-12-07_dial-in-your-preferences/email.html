@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="x-apple-disable-message-reformatting">
+<!--[if gt mso 9]>
+    <style type="text/css">
+	  .noSerif {
+		font-family:Arial, Helvetica, sans-serif !important;
+		font-weight:normal !important;}
+      .Serif {
+		font-family: Georgia, Times, serif !important; }
+      .MSOAvenirBold {
+      	font-family:Arial, Helvetica, sans-serif !important;
+      	font-weight:bold !important;}
+      .MSOAvenirNormal {
+      	font-family:Arial, Helvetica, sans-serif !important;
+      	font-weight:normal !important;}
+      .sup {
+		line-height: 0 !important; 
+		font-size: 70% !important; 
+		vertical-align: top !important; 
+		mso-text-raise:40% !important;}
+      .hyperlinkcolor {
+		color:#000000 !important;}
+      .winlink {
+		color:#000000 !important; 
+		text-decoration: underline !important;}
+      .winlinkwhite {
+		color:#FFFFFF !important; 
+		text-decoration: underline !important;}
+      <![endif]-->
+<!--fonts-->
+<style>@media (prefers-color-scheme: dark) {
+    .darkmode {
+        background-color: #1e1e1e !important
+        }
+    .darkmode-text {
+        color: #fffffe !important
+        }
+    }
+@font-face {
+    font-family: "Copernicus";
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://images.patagonia.com/eMedia/fonts/GalaxieCopernicus/GalaxieCopernicus-Book.woff2) format("woff2")
+    }
+@font-face {
+    font-family: "Copernicus";
+    font-style: italic;
+    font-weight: 400;
+    src: url(https://images.patagonia.com/eMedia/fonts/GalaxieCopernicus/GalaxieCopernicus-BookItalic.woff2) format("woff2")
+    }
+@font-face {
+    font-family: "RidgewayEmail";
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://images.patagonia.com/eMedia/fonts/RidgewaySans/static/RidgewaySans-Regular.woff2) format("woff2")
+    }
+@font-face {
+    font-family: "RidgewayEmail";
+    font-style: italic;
+    font-weight: 400;
+    src: url(https://images.patagonia.com/eMedia/fonts/RidgewaySans/static/RidgewaySans-RegularItalic.woff2) format("woff2")
+    }
+@font-face {
+    font-family: "RidgewayEmail";
+    font-style: medium;
+    font-weight: 500;
+    src: url(https://images.patagonia.com/eMedia/fonts/RidgewaySans/static/RidgewaySans-Medium.woff2) format("woff2")
+    }
+@font-face {
+    font-family: "RidgewayEmail";
+    font-style: italic;
+    font-weight: 500;
+    src: url(https://images.patagonia.com/eMedia/fonts/RidgewaySans/static/RidgewaySans-MediumItalic.woff2) format("woff2")
+    }
+@media only screen and (max-width: 600px), (max-device-width: 600px) {
+    .fluid {
+        width: 100% !important
+        }
+    }
+@media only screen and (max-width: 540px), (max-device-width: 540px) {
+    /*Display Classes*/
+    .hide {
+        display: none !important
+        }
+    .show {
+        display: inline !important
+        }
+    .block {
+        display: block !important
+        }
+    /*Width Classes*/
+    .inset {
+        width: 312px !important;
+        height: auto !important
+        }
+    .insetLG {
+        width: 320px !important;
+        height: auto !important
+        }
+    .insetGIF {
+        width: 312px !important;
+        height: 312px !important
+        }
+    .mobilefluid {
+        width: 100% !important
+        }
+    .ResizeSER {
+        width: 180px !important;
+        height: auto !important
+        }
+    /*Founders Grotesk*/
+    .FGSale {
+        font-size: 80px !important;
+        letter-spacing: -2px !important;
+        line-height: 80px !important
+        }
+    .FGDisplayOne {
+        font-size: 64px !important;
+        letter-spacing: -1.4px !important;
+        line-height: 64px !important
+        }
+    .FGDisplayTwo {
+        font-size: 52px !important;
+        letter-spacing: -1px !important;
+        line-height: 52px !important
+        }
+    .FGDisplayThree {
+        font-size: 44px !important;
+        letter-spacing: -0.8px !important;
+        line-height: 44px !important
+        }
+    .FGDisplayFour {
+        font-size: 36px !important;
+        letter-spacing: -0.7px !important;
+        line-height: 36px !important
+        }
+    .FGDisplayFive {
+        font-size: 28px !important;
+        letter-spacing: -0.6px !important;
+        line-height: 28px !important
+        }
+    .FGDisplaySix {
+        font-size: 24px !important;
+        letter-spacing: -0.5px !important;
+        line-height: 24px !important
+        }
+    .FGParagraph {
+        font-size: 16px !important;
+        letter-spacing: -0.32px !important;
+        line-height: 21px !important
+        }
+    .FGParagraphLG {
+        font-size: 20px !important;
+        letter-spacing: -0.4px !important;
+        line-height: 26px !important
+        }
+    /*Copernicus*/
+    .CDisplayOne {
+        font-size: 64px !important;
+        letter-spacing: -3.2px !important;
+        line-height: 77px !important
+        }
+    .CDisplayTwo {
+        font-size: 48px !important;
+        letter-spacing: -2.4px !important;
+        line-height: 58px !important
+        }
+    .CDisplayThree {
+        font-size: 32px !important;
+        letter-spacing: -1.6px !important;
+        line-height: 38px !important
+        }
+    .CDisplayFour {
+        font-size: 24px !important;
+        letter-spacing: -1.2px !important;
+        line-height: 29px !important
+        }
+    .CParagraphLG {
+        font-size: 20px !important;
+        letter-spacing: -0.4px !important;
+        line-height: 26px !important
+        }
+    .CParagraph {
+        font-size: 16px !important;
+        letter-spacing: -0.32px !important;
+        line-height: 21px !important
+        }
+    .CTitleOne {
+        font-size: 20px !important;
+        letter-spacing: -1px !important;
+        line-height: 24px !important
+        }
+    .CTitleFour {
+        font-size: 12px !important;
+        letter-spacing: -0.7px !important;
+        line-height: 17px !important
+        }
+    /*Montserrat*/
+    .ParagraphL {
+        font-size: 16px !important;
+        letter-spacing: -0.16px !important;
+        line-height: 24px !important
+        }
+    .ParagraphM {
+        font-size: 16px !important;
+        letter-spacing: -0.16px !important;
+        line-height: 24px !important
+        }
+    .ParagraphS {
+        font-size: 14px !important;
+        letter-spacing: -0.14px !important;
+        line-height: 21px !important
+        }
+    .ParagraphXS {
+        font-size: 14px !important;
+        letter-spacing: -0.14px !important;
+        line-height: 21px !important
+        }
+    .DisplaySale {
+        font-size: 80px !important;
+        letter-spacing: -0.8px !important;
+        line-height: 90px !important
+        }
+    .DisplayOne {
+        font-size: 40px !important;
+        letter-spacing: -0.4px !important;
+        line-height: 50px !important
+        }
+    .DisplayTwo {
+        font-size: 32px !important;
+        letter-spacing: -0.32px !important;
+        line-height: 40px !important
+        }
+    .DisplayThree {
+        font-size: 28px !important;
+        letter-spacing: -0.28px !important;
+        line-height: 35px !important
+        }
+    .DisplayFour {
+        font-size: 24px !important;
+        letter-spacing: -0.24px !important;
+        line-height: 30px !important
+        }
+    .DisplayFive {
+        font-size: 20px !important;
+        letter-spacing: -0.2px !important;
+        line-height: 25px !important
+        }
+    .TitleOne {
+        font-size: 16px !important;
+        letter-spacing: -0.16px !important;
+        line-height: 20px !important
+        }
+    .TitleTwo {
+        font-size: 14px !important;
+        letter-spacing: -0.14px !important;
+        line-height: 17.5px !important
+        }
+    .TitleThree {
+        font-size: 12px !important;
+        letter-spacing: -0.12px !important;
+        line-height: 15px !important
+        }
+    .TitleFour {
+        font-size: 12px !important;
+        letter-spacing: -0.12px !important;
+        line-height: 15px !important
+        }
+    .TitleFive {
+        font-size: 12px !important;
+        letter-spacing: -0.12px !important;
+        line-height: 15px !important
+        }
+    /*Padding Classes*/
+    .noPad {
+        padding: 0 0 0 0 !important
+        }
+    .noLRPad {
+        padding-left: 0 !important;
+        padding-right: 0 !important
+        }
+    .LRPadSM {
+        padding-left: 8px !important;
+        padding-right: 8px !important
+        }
+    .LRPadMD {
+        padding-left: 16px !important;
+        padding-right: 16px !important
+        }
+    .LRPadLG {
+        padding-left: 24px !important;
+        padding-right: 24px !important
+        }
+    .LRPadXL {
+        padding-left: 32px !important;
+        padding-right: 32px !important
+        }
+    .LRPadXXL {
+        padding-left: 40px !important;
+        padding-right: 40px !important
+        }
+    .BPadXS {
+        padding-bottom: 8px !important
+        }
+    .BPadSM {
+        padding-bottom: 16px !important
+        }
+    .BPadMD {
+        padding-bottom: 24px !important
+        }
+    .BPadXL {
+        padding-bottom: 40px !important
+        }
+    .PadSER {
+        padding-right: 66px !important;
+        padding-left: 66px !important
+        }
+    }
+a {
+    text-decoration: none
+    }</style></head>
+<body bgcolor="#f5f5f5" style="background-color: #f5f5f5 !important"><img src="https://trk.emea.patagonia.com/wf/open?upn=u001.05bvpZnKZL-2Bacz6P8pH7SgpcmLVkrDN4FkPOxWvuO3OSLCyImDFSEZO1biPy0uv1bG0H6lQK-2FleJbcW1kL8EmQibnKGm3AcLIkhO7mBnPgpbw44Ac7lz9zJYoUSVQA244Zf0pI5PkO0-2FaSACwAurvJmEva-2F4vYNMYWMp8fwbmqWmwrhYUxjUzb7z5dNDOLmfZPpEPKuqMMuLuybkVuFYjbZzT0ISZ3-2B64YjnM6wypRpdYqZMOwzXx9AyytsUsfe8HGDugBUzwjp6bvuknn1JuzVqxRKYQVvm6Ok00bF4fO6M-2BxKeMMEa-2Fy5oYu-2Fd82o7YbUkYZNjqlhxsyR-2FC7cpMpQ3TOmbFpZ5fRkjSirtgbBHmEA7fv2tu16gs30R-2FOzodE6xR3r6ypLlNRm3OJMjUwL8PlRxT23az3pKhCkN4vnsaQvl8tATSAYAuEOEpJzwyVRiDRWjvYWPK0NY3Zk-2FnctNCrtpGAl-2F-2B4u23cfdG6nSHK1rx7XlsUUtYa8yCWDLahQaGQww0J6psZQnqg7QfxJ2DzrvNgfu4gu6xLYejOyxvC5bzoFQdEA-2FnSFX3kJ6WCKhMDq6KPdgV61BTdg-2B7nFdN9K-2FTwMKh5ADQWgz7zlBFwS9bTdLxfbMajl5oqm8" alt="" width="1" height="1" border="0" style="height:1px !important;width:1px !important;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;"/>
+<span rel="stylesheet" href="https://images.patagonia.com/eMedia/css/fonts.css?utm_source=Klaviyo_MF&amp;utm_medium=flow&amp;utm_campaign=Update_Preferences_60d&amp;utm_content=Update_Preferences_60d_INT&amp;_kx=gspX6xmI8usCX5gvCZf7BPGl7r8KksoxzfIp5IxH3TQpYdfetauBfVTard1Aqb1X.ResBLx"></span>
+<!-- DARKMODE STYLES -->
+<!-- /DARKMODE STYLES -->
+<title></title>
+<!--Created with true tender-loving-care for patagonia email channel by HSR-->
+<div lang="en">
+      <!--PREHEADER-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 auto; border-collapse:collapse;border-collapse:collapse;border-collapse:collapse; width:100%;">
+<tbody><tr>
+<td class="hide" style=" font-size:11px; line-height:13px; color:#f4f8fa; text-align:center; padding:0px 0px 0px 0px; width:100%; vertical-align:top;"> <!--PH copy goes here-->
+<div style="display: none; max-height: 0px; overflow: hidden;">
+              Update your preferences.
+            </div>
+<!-- Insert &zwnj;&nbsp; hack after hidden preview text -->
+<div style="display: none; max-height: 0px; overflow: hidden;">
+              ‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;‌‌&nbsp;
+            </div>
+</td>
+</tr>
+</tbody></table>
+<!--End PREHEADER-->
+<!--Main email Content-->
+<!-- LOGO -->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid" role="presentation" style="border-collapse:collapse; background-color:#ffffff; margin:0 auto; width:600px; min-width: 320px;">
+<tbody>
+<tr>
+<td align="center" style="margin:0 auto; width:100%; padding: 32px 0px 24px 4px; vertical-align:top;" width="600">
+<a style="text-decoration:none; color:#000000;" href="https://trk.emea.patagonia.com/ls/click?upn=u001.C29BpASXnazRQWEBP9OmIzIhhPYlMNIQme-2F3z8pSptiRzxkuxe1xxq-2BuxwIFJ5qdBPVGMqE0NK-2FOAWLsr23j0WGw389gdWVRMGj6S1Z8dnQuk2edqXUxz-2Br-2BZSGsCkxDgLGVF-2B8Oo-2BYyrBa1oltbsxP2Pi9H9Dw6ANywFAJl9rUPdflEISaeyHWi7d1hLzqhkikxv5Q8nSO0n652SNqMqiJbccWp6JMNGgPS5OfeRp3rL31cTEC8mlVEs0I2D3YQDOhRWGCIqqMUOgAvWG33OTIM0RaVLJWCV0Em800FbfmPG27SF4EkUSFf5jcqnL3yzdA8_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAzObECnfoZzsSKJxwA5ygz6EL0v79RhcttPf-2Bvl4fPV2zbb3FbZc4pEk629DG7f0OSo5JRbY44w74y08ljk5TIdnuQ-2F6HcCmtiNJybznedyBZEJP3MiYVnAsuta3Mjidbj7QV98oRtURHBSzC5WxPl1jJfhqsmm8vDQeex9ZaSZZsAdcDC7W4BLBNGJkjNAWv">
+<img alt="patagonia®" border="0" class="" src="http://images-eu.patagonia.com/Patagonia_Keyline_150dpi.png" style="margin:0 auto; text-align:center; width:172px; display: block;" width="172"></a>
+</td>
+</tr>
+</tbody>
+</table>
+<!--END LOGO-->
+<!--HERO SOLO MODULE-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid" role="presentation" style="border-collapse:collapse; background-color:#FFFFFF; margin:0 auto; width:600px;">
+<tbody><tr> <!--HERO Image-->
+<td style="margin:0 auto; padding:0px 0px 0px 0px; vertical-align:top;"> <a href="https://trk.emea.patagonia.com/ls/click?upn=u001.C29BpASXnazRQWEBP9OmIx2m7ctnyOYVFc4h2K47NJFty9ou1JH5ZTWyJzGXOY8ALZrsUmxPLQdkxXaPXQt1MuPUVJnjBnr4LIovcker3MzRnZ4baB2AiGBcNAia2blvPlOYcrNNPugah1eE1VUt3Mog-2FQ5fUAnoQ4YnhFPLp9VEfO-2F8KJ0SBUwc6V9TIamj3g9rNlVlRwW4vfIaINb19gXtz6-2FnwWAWK6GJxU-2Fx-2BGsO8TelAP-2FIjPymYgz9jtwycwP22ul-2FfkSOCj-2BYe-2BpMHVuNEQ0ydz9NirEkd8fC4Qw2jjY1pPa-2FyEhcF65Cd1Q5aqLY-2FKJ6SbPDDSGRKJzTC1zGEcICdpY6NrM-2BjWp23ZUN-2Fbtg1-2B4MzV6rzOmAk9J-2BW3qB42Y-2BehOI2cExvsnWi5HUYZWNQFaW8wnKFsDenrL0-2Fmj7-2FjnTjRI956HZDRTkuzLOw8-2Fqpz7q1efzKYj-2FzA-3D-3DDV-y_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAiK1anwmPpiV7GKtBME7UT-2F40e86kMjOP4NTj4eLoOpGh4ZpIZLnRCq7sifQjmn7yFV-2F1r9rWv7V8Oe5lwEakJw2pFhibQx3V1Z3-2Bi0yfrozYYsawCYh33l0aGRRMLkrE-2BDORXTARfO0QKwAt-2Fcuc8VHX8vN15ttpinncusmat2dYAvd9jBrd3awxmiqJIfur">
+<img alt="Two restoration crew members hike through a beaver pond with wooden posts over their shoulders. " border="0" class="fluid" src="https://images-eu.patagonia.com/PAT_S25_EMEA_Email_UpdatePreferences_Header_EN.png" style="font-family: Arial; color: #333333; font-size: 14px; width:100%; display:block;" width="600">
+</a>
+</td>
+<!--HERO Image-->
+</tr>
+</tbody></table>
+<!--END HERO SOLO MODULE-->
+<!--COPY SECTION-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid darkmode" role="presentation" style="border-collapse:collapse; background-color:#FFFFFF; margin:0 auto; width:600px;text-align:center;">
+<tbody><tr>
+<td> <!--Inset Container-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="inset" role="presentation" style="margin:0 auto; border-collapse:collapse; width: 512px;"> <!--Paragraph-L-->
+<tbody><tr>
+<td class="MSOAvenirBold ParagraphL LRPadSM darkmode-text" style="font-family:'RidgewayEmail', Arial, Helvetica, sans-serif; color:#010101; font-size:20px; letter-spacing: -0.2px;  line-height:30px; padding: 20px 48px 48px; font-weight: 500; margin:0 auto; text-align:center;" valign="top">
+                  We have a lot going on, from product releases to new stories and films to local events. We also know inbox fatigue is real. Please take a moment to update your preferences so we can serve you better with the info you truly&nbsp;want.
+                </td>
+</tr>
+<!--END Paragraph-L-->
+</tbody></table>
+<!--END Inset Container-->
+</td>
+</tr>
+</tbody></table>
+<!--END COPY SECTION-->
+<!--FLUID CTA-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid darkmode" role="presentation" style="border-collapse:collapse; background-color:#FFFFFF; margin:0 auto; width:600px; text-align:center;">
+<tbody><tr>
+<td> <!--Inset Container-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="inset" role="presentation" style="margin:0 auto; border-collapse:collapse; width: 512px;">
+<tbody><tr>
+<td style="margin:0 auto; padding:0px 0px 64px 0px;" valign="middle">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 auto; border-radius: 29px;">
+<tbody><tr>
+<td class="MSOAvenirBold" style="margin:0 auto; font-family:'RidgewayEmail', Arial, Helvetica, sans-serif; font-size:16px; letter-spacing: -0.16px; line-height:20px; text-align:center; color:#FFFFFF; background-color:#000000; padding:16px 24px 16px 24px; font-weight: 700; border-radius:29px;" valign="middle"> <a href="https://trk.emea.patagonia.com/ls/click?upn=u001.C29BpASXnazRQWEBP9OmIx2m7ctnyOYVFc4h2K47NJFty9ou1JH5ZTWyJzGXOY8ALZrsUmxPLQdkxXaPXQt1MuPUVJnjBnr4LIovcker3MzRnZ4baB2AiGBcNAia2blvPlOYcrNNPugah1eE1VUt3Mog-2FQ5fUAnoQ4YnhFPLp9VEfO-2F8KJ0SBUwc6V9TIamj3g9rNlVlRwW4vfIaINb19gXtz6-2FnwWAWK6GJxU-2Fx-2BGsO8TelAP-2FIjPymYgz9jtwycwP22ul-2FfkSOCj-2BYe-2BpMHVuNEQ0ydz9NirEkd8fC4Qw2jjY1pPa-2FyEhcF65Cd1Q5aqLY-2FKJ6SbPDDSGRKJzTC1zGEcICdpY6NrM-2BjWp23ZUN-2Fbtg1-2B4MzV6rzOmAk9J-2BW3qB42Y-2BehOI2cExvsnWi5HUYZWNQFaW8wnKFsDenrL0-2Fmj7-2FjnTjRI956HZDRTkuzLOw8-2Fqpz7q1efzKYj-2FzA-3D-3DxOZ1_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAb3fVdid2FUhNlhoZ0GQpjTm1ARTv-2FaJFj0p7jAX8x96C29fIx-2BTtGgEq90pLqChfsV0Bg8nybIR1hVPi2eo-2Fne4Gmuq5z-2FsDqvuImdzSQ76MZHmDPqWo9Y1JtKX8tj5OEMO29WYBEhPw6XTv0gdytWmVk8i491wHCPuIy3m4jYTuueApvp4uUhizj-2FqglwyY" style="text-decoration:none; color:#FFFFFF;">
+                    Update Now 
+                </a>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+<!--END Inset Container-->
+</td>
+</tr>
+</tbody></table>
+<!--END FLUID CTA-->
+<!--HERO SOLO MODULE-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid" role="presentation" style="border-collapse:collapse; background-color:#FFFFFF; margin:0 auto; width:600px;">
+<tbody><tr> <!--HERO Image-->
+<td style="margin:0 auto; padding:0px 0px 0px 0px; vertical-align:top;"> <a href="https://trk.emea.patagonia.com/ls/click?upn=u001.C29BpASXnazRQWEBP9OmIx2m7ctnyOYVFc4h2K47NJFty9ou1JH5ZTWyJzGXOY8ALZrsUmxPLQdkxXaPXQt1MuPUVJnjBnr4LIovcker3MzRnZ4baB2AiGBcNAia2blvPlOYcrNNPugah1eE1VUt3Mog-2FQ5fUAnoQ4YnhFPLp9VEfO-2F8KJ0SBUwc6V9TIamj3g9rNlVlRwW4vfIaINb19gXtz6-2FnwWAWK6GJxU-2Fx-2BGsO8TelAP-2FIjPymYgz9jtwycwP22ul-2FfkSOCj-2BYe-2BpMHVuNEQ0ydz9NirEkd8fC4Qw2jjY1pPa-2FyEhcF65Cd1Q5aqLY-2FKJ6SbPDDSGRKJzTC1zGEcICdpY6NrM-2BjWp23ZUN-2Fbtg1-2B4MzV6rzOmAk9J-2BW3qB42Y-2BehOI2cExvsnWi5HUYZWNQFaW8wnKFsDenrL0-2Fmj7-2FjnTjRI956HZDRTkuzLOw8-2Fqpz7q1efzKYj-2FzA-3D-3D5tS9_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAL88H-2B1l0Qp3P3phCHAeHZTTUvdvOAYNV65uWVYkfYwkvJeQkFG-2B5EnpRVrAHq-2FtIoShaT4U6Sb3MXlXlj6ZAZKIQLitEAVd8TT3KuOy7VXX5kcNe8LW1EX2DzjDiTs0sUVRiXivvAcA1Lmt3tEDNyqOcRV2Jo7W5h8V6aLoqupxctsowT-2FccrTZTmx60oUqs">
+<img alt="Want to catch up on the latest product innovations? Ready for more stories and films? Excited about upcoming events?" border="0" class="fluid" src="https://images-eu.patagonia.com/PAT_S25_EMEA_Email_UpdatePreferences_Body_EN.png" style="font-family: Arial; color: #333333; font-size: 14px; width:100%; display:block;" width="600">
+</a>
+</td>
+<!--HERO Image-->
+</tr>
+</tbody></table>
+<!--END HERO SOLO MODULE-->
+<!--FLUID CTA-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid darkmode" role="presentation" style="border-collapse:collapse; background-color:#FFFFFF; margin:0 auto; width:600px; text-align:center;">
+<tbody><tr>
+<td> <!--Inset Container-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="inset" role="presentation" style="margin:0 auto; border-collapse:collapse; width: 512px;">
+<tbody><tr>
+<td style="margin:0 auto; padding:40px 0px 80px 0px;" valign="middle">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin:0 auto; border-radius: 29px;">
+<tbody><tr>
+<td class="MSOAvenirBold" style="margin:0 auto; font-family:'RidgewayEmail', Arial, Helvetica, sans-serif; font-size:16px; letter-spacing: -0.16px; line-height:20px; text-align:center; color:#FFFFFF; background-color:#000000; padding:16px 24px 16px 24px; font-weight: 700; border-radius:29px;" valign="middle"> <a href="https://trk.emea.patagonia.com/ls/click?upn=u001.C29BpASXnazRQWEBP9OmIx2m7ctnyOYVFc4h2K47NJFty9ou1JH5ZTWyJzGXOY8ALZrsUmxPLQdkxXaPXQt1MuPUVJnjBnr4LIovcker3MzRnZ4baB2AiGBcNAia2blvPlOYcrNNPugah1eE1VUt3Mog-2FQ5fUAnoQ4YnhFPLp9VEfO-2F8KJ0SBUwc6V9TIamj3g9rNlVlRwW4vfIaINb19gXtz6-2FnwWAWK6GJxU-2Fx-2BGsO8TelAP-2FIjPymYgz9jtwycwP22ul-2FfkSOCj-2BYe-2BpMHVuNEQ0ydz9NirEkd8fC4Qw2jjY1pPa-2FyEhcF65Cd1Q5aqLY-2FKJ6SbPDDSGRKJzTC1zGEcICdpY6NrM-2BjWp23ZUN-2Fbtg1-2B4MzV6rzOmAk9J-2BW3qB42Y-2BehOI2cExvsnWi5HUYZWNQFaW8wnKFsDenrL0-2Fmj7-2FjnTjRI956HZDRTkuzLOw8-2Fqpz7q1efzKYj-2FzA-3D-3DLN_p_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAWablFwyf4OWB-2B2RIDfBnd-2F8GEY6P9JnkN9oyjFCUvpWvMj46XN3r5xQo-2BVTRfhOV5q4QbSDmaZunSfOgUlJq8xgJT-2FOe2gxzDuyD7zWaYBZQ1IrjiIMqXfi68cmpJ0u0zfpMaqko55IEAWaqgtfAa5pPw-2F9qmS-2Fv0OVBW-2BtCSkZooTH-2BUusZ32J2C1W7THKw" style="text-decoration:none; color:#FFFFFF;">
+                    Update Now 
+                </a>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+<!--END Inset Container-->
+</td>
+</tr>
+</tbody></table>
+<!--END FLUID CTA-->
+<!--CAPTION-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid darkmode" role="presentation" style="border-collapse:collapse; background-color:#FFFFFF; margin:0 auto; width:600px; text-align:center;">
+<tbody><tr>
+<td>
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="inset" role="presentation" style="margin:0 auto; border-collapse:collapse; width: 512px;">
+<tbody><tr>
+<td class="MSOAvenirNormal noLRPad" style="font-family:'RidgewayEmail', Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: -0.12px; line-height: 18px; font-weight:500; padding:32px 16px 48px; color:#999999; text-align:center;">
+                  Photos: (Top) ANDREW BURR (Middle) TIM DAVIS (Middle) ANDREW BURR (Bottom) TOM BERGMAN
+                </td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+<!--END CAPTION-->
+<!--PATAGONIA OWNERSHIP ANNOUNCEMENT-->
+<!--HERO SWAP MODULE-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid" role="presentation" style="border-collapse:collapse; background-color:#FFFFFF; margin:0 auto; width:600px; text-align:center;">
+<tbody>
+<tr>
+<td>
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid" role="presentation" style="border-collapse: collapse; margin: 0 auto; max-width: 600px; background-color: #FFFFFE">
+<tbody>
+<tr> <!-- DESKTOP -->
+<td class="hide" style="padding: 0px 0px 30px 0px; vertical-align: top; background-color: #FFFFFF; text-align: center;"> <a href="https://trk.emea.patagonia.com/ls/click?upn=u001.gv-2FpfZrezTDLQpI4CsYJSBp9RKLlsTuyvguL3UD-2BBlDkpdQq3ItYwNVFXp4b0EoMMCpYKt-2FE2CvXJB2SP164zWNwi97ljqyqJj4QxpM8aV4Uq1jlQwZ-2BgD1qTjjFQQ3UyZteB-2B1poWAvFaL6HBw-2FyHfhBiLJH79OSDj-2BmtQvBxSIYClkDclOYHVGOZXL-2FU04Szf37DfTRhIUAoOH5HWQVh-2F-2F2bCTbGCvWIF4JSNo1Kt2DNJ7DQN9bSdSMOHlAaiWO1KJgRRWG7hC1IGE1UOcST4Mwdj7kmWPFALCynS-2FSyw7Mn61MkMxZNjAcRmzLhrNh-Bb_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BA9GR-2FdwjJfmXTOuHz9E3PeNoUrvxmd0QCjDkKvnYwE-2FwGvRZhKltTRaX0r8q2WQQawnGTIe4ImhxAiJNn2c-2B6rZ8twZmBA8zqMKDM7mdGUQ6yZyZ84SdcTl7M0HItt7YLlEzaXBDrl2HGdHZF5QeLw0D9RugLNI-2FtnW78B62ojnp1Y9FgKCIzXVj9DwGAcsuR">
+<img alt="Earth is now our only shareholder. Read Yvon's letter" border="0" class="fluid" src="https://images-eu.patagonia.com/Footer_EN_Keyline_150dpi.png" style="margin: 0 auto; text-align:center; width: 280px;" width="280">
+</a>
+</td>
+<!-- END DESKTOP -->
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<!--[if !mso]><!-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid" role="presentation" style="border-collapse:collapse; background-color:#FFFFFF; margin:0 auto; width:600px; text-align:center;">
+<tbody>
+<tr>
+<td>
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid" role="presentation" style="border-collapse:collapse; margin:0 auto; max-width:300px; mso-hide: all;background-color:#FFFFFF;">
+<tbody>
+<tr> <!--MOBILE-->
+<td class="block" style="margin:0 auto; padding:0px 0px 30px 0px; display: none; background-color:#FFFFFF;" valign="top"> <a href="https://trk.emea.patagonia.com/ls/click?upn=u001.gv-2FpfZrezTDLQpI4CsYJSBp9RKLlsTuyvguL3UD-2BBlDkpdQq3ItYwNVFXp4b0EoMMCpYKt-2FE2CvXJB2SP164zWNwi97ljqyqJj4QxpM8aV4Uq1jlQwZ-2BgD1qTjjFQQ3UyZteB-2B1poWAvFaL6HBw-2FyHfhBiLJH79OSDj-2BmtQvBxSIYClkDclOYHVGOZXL-2FU04Szf37DfTRhIUAoOH5HWQVh-2F-2F2bCTbGCvWIF4JSNo1Kt2DNJ7DQN9bSdSMOHlAaiWO1KJgRRWG7hC1IGE1UOcST4Mwdj7kmWPFALCynS-2FSyw7Mn61MkMxZNjAcRmzLhrNVMVG_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BA4YXFAtbUiGqJEfvwqJaZlf-2FudhvhTN8Fyh7iM7d7oNlbiboZIQ9LP4EAVD91eG4rZTDEy7aMif4r-2B0diVLg-2BD8gpr2xLiRb8qsHLIU5sWORBJO1fpTmPvpDAK2uWh5CLJYfCy5ZMQZq57CyuT6SQJmkvZVh9zMqgB6pM-2B0xkTLrOBgMvDBa-2FZZp-2FZRYSW9Zh">
+<img alt="Earth is now our only shareholder. Read Yvon's letter" border="0" class="fluid" src="https://images-eu.patagonia.com/Footer_EN_Keyline_150dpi.png" style="margin:0 auto; text-align:center; width:300px;" width="300"></a>
+</td>
+<!--END MOBILE-->
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<!--<![endif]-->
+<!--END HERO SWAP MODULE-->
+<!--END PATAGONIA OWNERSHIP ANNOUNCEMENT-->
+<!--FOOTER-->
+<table align="center" border="0" cellpadding="0" cellspacing="0" class="fluid" role="presentation" style="border-collapse:collapse; background-color: #FFFFFE; margin:0 auto; width:600px; text-align:center;"> <!--CUSTOMER SERVICE-->
+<tbody>
+<tr>
+<td style="text-align: center;"> <span style="font-family: 'RidgewayEmail', Helvetica, Arial, sans-serif; font-weight: bold; font-size: 12px; color: #999999;">Patagonia Customer Service</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;"> <span style="font-family: 'RidgewayEmail', Helvetica, Arial, sans-serif; font-weight: 400px; font-size: 12px; color: #999999;"><a style="text-decoration:none; color: #999999;" href="https://trk.emea.patagonia.com/ls/click?upn=u001.gv-2FpfZrezTDLQpI4CsYJSBp9RKLlsTuyvguL3UD-2BBlB4MHBUMWk9AE6-2BR2EqpU0eRdILS7ZJd39slTbcL7dfVal9CPNtuNrjEdefReeK7fluCQ5WQZ9nuQ-2BrrHGKCDHv7hMun8YS9wtHZP4XgHZIryNmc4R0WJlw51zj3hFn4rVb4hfYi928pGcMWuMJQ7gPQWP9AXb-2FtVwrYq28XygE0RvBvIb8swNuXpVOu3eY0Aul1ktO64c4grgRzw19SBePacYEE0eyTVi9cHITUhnLFsaH5K7p319ErhLQvi0YoI9TD7ZFZe8Hg1JmUzT3kPjLis13tQhuXQWTMbEc5HULHQ-3D-3D2w6x_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAW1hdZYMdfNIKABvCkbcFQt13FtKsClTLy1vtf8QftmvLmeO5Ni4zPrXEDay3BW9PVzgizNPWPXO7cGF-2FMGzI4yMn1xDtTNnzDIs5PXyOelFg8CSGkXnU4lt9gAjBTm3Xq4zz5flk2HNlGCuPWByYuxQS4e26kIFGoKZIoipDYMYk48nHaMC7fXUk1epVDFHO">Jollemanhof 11, 1019 GW Amsterdam,</a></span>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span style="font-family: 'RidgewayEmail', Helvetica, Arial, sans-serif; font-weight: 400px; font-size: 12px; color: #999999;">
+                  <a style="text-decoration:none; color: #999999;" href="https://trk.emea.patagonia.com/ls/click?upn=u001.gv-2FpfZrezTDLQpI4CsYJSBp9RKLlsTuyvguL3UD-2BBlB4MHBUMWk9AE6-2BR2EqpU0eRdILS7ZJd39slTbcL7dfVal9CPNtuNrjEdefReeK7fluCQ5WQZ9nuQ-2BrrHGKCDHv7hMun8YS9wtHZP4XgHZIryNmc4R0WJlw51zj3hFn4rVb4hfYi928pGcMWuMJQ7gPQWP9AXb-2FtVwrYq28XygE0RvBvIb8swNuXpVOu3eY0Aul1ktO64c4grgRzw19SBePacYEE0eyTVi9cHITUhnLFsaH5K7p319ErhLQvi0YoI9TD7ZFZe8Hg1JmUzT3kPjLis13tQhuXQWTMbEc5HULHQ-3D-3DP649_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BA-2F3BIzmqWoxXdW4Hf1uc8hNgMDlb3RCtj3CgT109IUNs94O-2BB3hPqKI2fUvzh31Zygw60rw7dW7aoDu-2FA-2BIb5ePl4-2BAGUMzp6wSP-2FoWRq92QDPOHW1zgvbtIVQmWxl664qAGivL9UHbycMG5mVhRetuYLHkFknHOO9l-2BN86vRR1e-2Bn-2BPxwH9adwq9cVCsAEPr">The Netherlands</a> |&nbsp;<a href="https://trk.emea.patagonia.com/ls/click?upn=u001.gv-2FpfZrezTDLQpI4CsYJSBp9RKLlsTuyvguL3UD-2BBlB4MHBUMWk9AE6-2BR2EqpU0eRdILS7ZJd39slTbcL7dfVal9CPNtuNrjEdefReeK7fluCQ5WQZ9nuQ-2BrrHGKCDHv7hMun8YS9wtHZP4XgHZIryNmc4R0WJlw51zj3hFn4rVb4hfYi928pGcMWuMJQ7gPQWP9AXb-2FtVwrYq28XygE0RvBvIb8swNuXpVOu3eY0Aul1ktO64c4grgRzw19SBePacYEE0eyTVi9cHITUhnLFsaH5K7p319ErhLQvi0YoI9TD7ZFZe8Hg1JmUzT3kPjLis13tQhuXQWTMbEc5HULHQ-3D-3Dohkw_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAoV8qkE0c9nWIqcqVygd-2FmIMO2uQB9hQ0CyJePg3YttBo2VaZyI-2Bp4crl4WhM3TglqbXry-2FU4H5W8JoDummtELGAam08lMbxSLN-2B1K-2BmJcGppGu0sNiumZ7vYsZSr8Dcb9QODk1JH0eApwUNYj-2FOp8U1hqxNwAiw1HlcGAaoE8CF9Y8xXEKsuB5KZUabbIakL">Contact Us</a>
+                      </span>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+              &nbsp;
+            </td>
+</tr>
+<!--END CUSTOMER SERVICE-->
+<!--EMAIL PREFERENCES-->
+<tr>
+<td style="text-align: center; font-family: 'RidgewayEmail', Helvetica, Arial, sans-serif; font-weight: bold; font-size: 12px; color: #999999;">
+              Email Preferences 
+            </td>
+</tr>
+<tr>
+<td style="text-align: center; font-family: 'RidgewayEmail', Helvetica, Arial, sans-serif; font-weight: 400px; font-size: 12px; color: #999999;">
+              Pick your interests so we can send you info that matters.
+            </td>
+</tr>
+<tr>
+<td style="text-align: center; font-family: 'RidgewayEmail', Helvetica, Arial, sans-serif; font-weight: 400px; font-size: 12px; color: #999999;">
+               <a class="manage-preferences" clicktracking="off" href="http://eu-preferences.patagonia.com/p/preference_center?a=ResBLx&c=01M48NJ7PTH6SVDQ6TYVTJN655&k=4feab201d16d1cd543e3bf414a6c840a&g=XaXLtE&st=gAAAAABrFmr86DHN-9_MkYoEOCivaGxRRpKZWdTkNS9ASEn93ZJddBQ0fVFjBheQw9TqnFunJyq-PZmhisRbOFEKPWSiXBV4xtlhTDEZIjhbdaRL74qKwEPaooj7zQIYcfUeUYWMf9FF&m=XnHByr&r=01M97S3TPRGD4F10YCTTDVQSAW&e=00000qzpe">Unsubscribe</a> | <a class="manage-preferences" clicktracking="off" href="http://eu-preferences.patagonia.com/p/preference_center?a=ResBLx&c=01M48NJ7PTH6SVDQ6TYVTJN655&k=4feab201d16d1cd543e3bf414a6c840a&g=XaXLtE&st=gAAAAABrFmr86DHN-9_MkYoEOCivaGxRRpKZWdTkNS9ASEn93ZJddBQ0fVFjBheQw9TqnFunJyq-PZmhisRbOFEKPWSiXBV4xtlhTDEZIjhbdaRL74qKwEPaooj7zQIYcfUeUYWMf9FF&m=XnHByr&r=01M97S3TPRGD4F10YCTTDVQSAW&e=00000qzpe">Update My Preferences</a> |
+              <a href="https://trk.emea.patagonia.com/ls/click?upn=u001.gv-2FpfZrezTDLQpI4CsYJSBp9RKLlsTuyvguL3UD-2BBlDv5lmg1-2FlK92yc4uxpXeLwmQ3ogGhClVoY3-2F5zebbl-2FI4-2Bdt-2F9NHueeg4xkRVIDkYe56jhRq6q-2BGnrKrhs81hGcWRXJP9LxotlsgG8PSOkHHz8vd1aq-2FYHMlx86G9JZ1S6RQrvZO7qxDwzLkFjBvUAFAl8AsobNu1bogI4aDn4h9nhtSsB0rjxJvi34PSM-2FbHDbNaUSKSpNU01xdcMUJxgzWrEf8H7IqziopVBynVBTTL2SMy7luvdOitC28g0atzeVZMPbXTm9CIN6zmtxusLNFbFdivwep1wN6iiO2SfGA-3D-3DXi0o_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAiK1anwmPpiV7GKtBME7UT-2F4mOUxFhXtjTf-2BLbFCFz2WxZNOfG4qBVZbld7Dah2qZolL-2FIWRemR-2BU6O1wlgsaMQr1tbMoN7llDi71vKg8tNKvsuAMRWcRn1JRo5tTi8hhtQ80eNuAMPwCzlJbJHxePR681pouGbl854NmzII7LULpwm-2ByP5KaidZZ13S65gmh">Privacy Notice</a>
+            </td>
+</tr>
+<tr>
+<td style="text-align: center;">
+              &nbsp;
+            </td>
+</tr>
+<!--END EMAIL PREFERENCES-->
+<!--RECIPIENT + VIEW ONE WEB-->
+<tr>
+<td style="text-align: center; font-family: 'RidgewayEmail', Helvetica, Arial, sans-serif; font-weight: 400px; font-size: 12px; color: #999999;">
+               This email was sent to streetwear_moto_8asc@maxxspace.com | <a class="web-view" href="https://trk.emea.patagonia.com/ls/click?upn=u001.gv-2FpfZrezTDLQpI4CsYJSPNdCglhZjtPtdFenc-2B9r8j1kqCQG7kgKc0IjxqTZNHeuGGVqg3o-2Fbaj-2F0gu62-2F0axrzf3SvuE211QGr5syXiXnkSx9LBImC-2F-2BfNGY7AtjGXnSJ8WB5VYsOxQ91iuT3QXc68jg0SA1qXXmBcLD3atF9kYTlk-2BLznun3-2BGQ3ZLUaJ0f00nhhXGDnnPYaSJ-2BJqbL66khRuOUuZMAJwzjiT7vidcxZi-2FQqF7FBpYbFUYLz6MW-2FiEaXans079nmqFoqSoX9gJhcU1ZKGCyXWbLRZISnTNvZQBEh-2BjxJXIq1VhxcGmcQVuLJdDJIg6Eh2EU-2FEgWJtPr8G9B15xVR-2BPRiy5ZhyOxvmqpoNk3euIyk6FGJrEuREWUk8gabqfDWR-2FqrAxdTjHq6AYXDsOTKZ-2FjbvS93gL0AmpNKZNEvLwTffhr7brJVDri9gx6Lvi5nWQmbxLQ-3D-3DfUpk_S-2FBLWeBQacAIhd6sCPYph-2Blh6mRnDUEGTw-2FOlp9yaqqFaXYmR67lO6FPQE8hCSF-2Bb77KHf-2BhkJtLBhYwJx76EBd2SwTZ-2B9XnFTcJakDSbr-2BVrFixi6Q8tdO8vxSPnFdNe5nS2kv8fYdKydIOdtUaB4uIVoayg9PEE2UBmqPlCBNbUPAp4hF1uq77Hny5mXBC6VWnJ2Zrzh624sg206EaiRIZoroX9dvKl8xqSm8QsiLsiqN28L5lup4TyIl2EY-2F2ba11xgLF8cJj3szpMplB7yL7b1ImTAUFIIvV3ULOGP2yDDu6pfy4oH5kbdLzzBwgHkRsfFH1rIv95H5JuyArpfe1cXnhvQ5XNxoE8FhMP1NDWEy3CHUecQyh9aZQ-2BNxqK-2B-2BiSgs1V7t-2FvYI8HIyPBE4bmF0QszRqmmh9Gmw072b1eYSLd3UaHHDFgNESX9BAiK1anwmPpiV7GKtBME7UTzcp8bpjKbhjXmDPh4NWBaFiNhtsCArlCExzyobodt4Gt4ZzNyDPum4cu4k-2FKoZ1zLUohdOrf70-2BUhYKLPELGsuUwwjrNfVnOKneICqRK04YGi1kKdY41MzDZ0gAZ1Thjp4HRABqKKy5LM4G1Gf0N0D1BrvU6YoRjPWvSRLc2E88">View on web</a> | ©&nbsp;2025&nbsp;Patagonia,&nbsp;Inc.      
+
+
+</td>
+</tr>
+<!--END RECIPIENT + VIEW ONE WEB-->
+</tbody>
+</table>
+<!--END FOOTER-->
+</div>
+
+</body></html>
