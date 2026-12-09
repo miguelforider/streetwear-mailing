@@ -1,5 +1,58 @@
 [
   {
+    "id": "6b19a4859eec97f0930086da",
+    "brand": "loveobsessed",
+    "brand_name": "LOVEOBSESSED",
+    "category": "Streetwear",
+    "subject": "Después de Black Friday, queríamos escribirte 🫶🏻",
+    "from_name": "David & Carlos · LOVEOBSESSED®",
+    "from_email": "contact@loveobsessed.es",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-09 18:57:03",
+    "folder": "loveobsessed/2026-12-09_después-de-black-friday-queríamos-escrib",
+    "html_path": "loveobsessed/2026-12-09_después-de-black-friday-queríamos-escrib/email.html",
+    "campaign_type": "Promo / Black Friday",
+    "text_preview": "Tanto si llevas tiempo con nosotros como si acabas de llegar. Hola familia, Ahora que ha pasado una semana desde el Black Friday, queríamos parar un momento para darte las gracias. Gracias si llevas tiempo con nosotros, ",
+    "search_text": "tanto si llevas tiempo con nosotros como si acabas de llegar. hola familia, ahora que ha pasado una semana desde el black friday, queríamos parar un momento para darte las gracias. gracias si llevas tiempo con nosotros, si has confiado en loveobsessed desde nuestros primeros pasos y si has seguido acompañándonos en cada lanzamiento. y gracias también si acabas de descubrirnos, si esta ha sido tu primera compra o si simplemente has empezado a formar parte de esta familia. cada pedido, cada mensaje, cada persona que comparte nuestras prendas y cada vez que alguien nos recomienda significa muchísimo para nosotros. detrás de loveobsessed hay mucho trabajo, ilusión y ganas de seguir creando cosas que os encanten. y saber que estáis ahí es lo que nos empuja a seguir creciendo. y por cierto... próximamente se viene la nueva colección de winter 2026, estén muy atentos 🫶🏻 with love from valencia david & carlos para darte de baja, haz click aquí: unsubscribe. loveobsessed ronda de la baronia, 46 villar del arzobispo, v 46170",
+    "word_count": 171,
+    "img_count": 10,
+    "has_gif": false,
+    "cta_count": 7,
+    "ctas": [],
+    "layout_style": "Híbrido (Copy + Visual)",
+    "triggers": []
+  },
+  {
+    "id": "6b194c8e8561da047905aed9",
+    "brand": "klättermusen",
+    "brand_name": "Klättermusen",
+    "category": "Técnica",
+    "subject": "Introducing Our Products",
+    "from_name": "Klättermusen",
+    "from_email": "news@mail.klattermusen.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-09 12:41:47",
+    "folder": "klättermusen/2026-12-09_introducing-our-products",
+    "html_path": "klättermusen/2026-12-09_introducing-our-products/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "Mountaineering equipment crafted for a lifetime of exploration. MEN’S WOMEN’S GIFTS Your Guide to Mountaineering Equipment All our gear is crafted with a specific activity and weather condition in mind, so that you can b",
+    "search_text": "mountaineering equipment crafted for a lifetime of exploration. men’s women’s gifts your guide to mountaineering equipment all our gear is crafted with a specific activity and weather condition in mind, so that you can be prepared for the unpredictable realities of scandinavian mountaineering. use our guides to find the perfect gear for you and your activity of choice. read the guides trail running equipment guide trail running combines two elements that we love, running and the enjoyment of spending time in nature. let us help you pick the perfect kit. read more hiking equipment guide when you are going on a hike it can be difficult to know what to wear. layers are your best friend when outdoors and the right combination offers exceptional adaptability. let us guide you for a premium hiking experience. read more fall/winter 2026 discover our new f/w collection. designed to celebrate nature and the lightweight, durable gear that lets you truly feel it. shop new arrivals the offer still stands don’t miss out on 10% off your next order. log in or create an account to use the code* welcome-m6zr at checkout. the code* is valid for two weeks and can be used once per customer on all full price products. it cannot be applied retroactively once an order has been placed. shop now contact delivery warranty © klättermusen ab, all rights reserved. årevägen 58, 837 52, åre, sweden follow us instagram · tiktok · strava unsubscribe from our newsletter view in browser",
+    "word_count": 248,
+    "img_count": 7,
+    "has_gif": false,
+    "cta_count": 5,
+    "ctas": [
+      "GIFTS",
+      "READ THE GUIDES",
+      "READ MORE",
+      "SHOP NEW ARRIVALS"
+    ],
+    "layout_style": "Editorial / Texto",
+    "triggers": [
+      "Descuento / Incentivo"
+    ]
+  },
+  {
     "id": "6b1861e292b6bfceb12ca18a",
     "brand": "scuffers",
     "brand_name": "Scuffers",
