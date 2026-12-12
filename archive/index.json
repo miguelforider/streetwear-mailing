@@ -1,5 +1,91 @@
 [
   {
+    "id": "6b1c81cfab7dab2e4d22adb3",
+    "brand": "jane-motorcycles",
+    "brand_name": "Jane Motorcycles",
+    "category": "Directos moto",
+    "subject": "Winter sale: parkas, vests, mechanic's jackets, Fulton and Bedford pants",
+    "from_name": "JANE Motorcycles",
+    "from_email": "alexander@janemotorcycles.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-11 23:05:46",
+    "folder": "jane-motorcycles/2026-12-11_winter-sale-parkas-vests-mechanics-jacke",
+    "html_path": "jane-motorcycles/2026-12-11_winter-sale-parkas-vests-mechanics-jacke/email.html",
+    "campaign_type": "Promo / Black Friday",
+    "text_preview": "JANE MOTORCYCLES · BROOKLYN WINTER SALE PARKAS · JACKETS · VESTS · PANTS Clearing remaining stock on these styles and colors. Sizes are limited. Sale prices are marked in orange; when a size is gone, it's gone. OUTERWEAR",
+    "search_text": "jane motorcycles · brooklyn winter sale parkas · jackets · vests · pants clearing remaining stock on these styles and colors. sizes are limited. sale prices are marked in orange; when a size is gone, it's gone. outerwear arctic kingsland parka + lined mechanic's waxed canvas parkas with quilted lining. mechanic's jackets, quilt-lined, in canvas and bedford cord. arctic kingsland parka - waxed orange $555 $795 30% off arctic kingsland parka - tan $635 $795 20% off arctic kingsland parka - woodland camo $635 $795 20% off arctic kingsland parka - black $555 $695 20% off lined mechanic's jacket - blue violet $275 $345 20% off lined mechanic's jacket - moss cord $275 $345 20% off vests humboldt quilted liner vest quilted liner vest. wear it on its own or layer it under a shell. humboldt quilted vest - olive $205 $295 30% off humboldt quilted vest - black $235 $295 20% off humboldt quilted vest - coyote tan $235 $295 20% off pants fulton cargo pant black, navy, ranger green. fulton cargo pant - black $145 $195 25% off fulton cargo pant - navy $145 $195 25% off fulton cargo pant - ranger green $145 $195 25% off pants bedford double knee pant last sizes in these colors. check sizes on each listing. bedford double knee - nutmeg $135 $195 30% off bedford double knee - camo $155 $225 31% off bedford double knee - tobacco $135 $195 30% off bedford double knee - cobalt canvas $135 $195 30% off bedford double knee - cobalt $135 $195 30% off bedford double knee - navy $125 $175 28% off odds + ends last call fleece trapper and the banshee tee. fleece trapper cap - navy $45 $65 30% off banshee short sleeve - white $52 $75 30% off shop the sale free u.s. shipping over $150. in store at 396 wythe ave. jane motorcycles · 396 wythe ave, brooklyn, ny 11249 unsubscribe",
+    "word_count": 322,
+    "img_count": 21,
+    "has_gif": false,
+    "cta_count": 1,
+    "ctas": [
+      "SHOP THE SALE"
+    ],
+    "layout_style": "Híbrido (Copy + Visual)",
+    "triggers": [
+      "Descuento / Incentivo",
+      "Urgencia / Escasez"
+    ]
+  },
+  {
+    "id": "6b1bf5573e59d6c260bd779c",
+    "brand": "norrøna",
+    "brand_name": "Norrøna",
+    "category": "Técnica",
+    "subject": "Feeling the Xmas Rush?",
+    "from_name": "Norrøna",
+    "from_email": "newsletter@norrona.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-11 13:06:28",
+    "folder": "norrøna/2026-12-11_feeling-the-xmas-rush",
+    "html_path": "norrøna/2026-12-11_feeling-the-xmas-rush/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "Final weekend before order deadline. Gifts Gifts Final weekend To get wrapped before Christmas. We’d rather be chasing fresh lines than order deadlines. But since not everything can wait for the next snowfall, here’s you",
+    "search_text": "final weekend before order deadline. gifts gifts final weekend to get wrapped before christmas. we’d rather be chasing fresh lines than order deadlines. but since not everything can wait for the next snowfall, here’s your friendly reminder: the order deadline is closing in. this weekend is your last chance to make sure the right gear makes it under the tree. finish list gift guide inspiration who are you shopping for? always geared up to drop into the steepest line or the tightest, most gnarly couloir. one eye is glued to the snow report, the other on the pure aesthetics of the line. shop gifts reserve in store simple. seamless. on time. make gifting effortless this season. with reserve in store, you can order online and pick up your purchase in-store at your convenience. in selected locations, we also offer home delivery from store, ensuring your order arrives swiftly, without the wait. flagship store oslo flagship store munich flagship store stockholm flagship store london flagship store new york concept store zürich concept store bergen concept store boulder concept store boston find store view in browser unsubscribe privacy policy contact us norrøna © 2026",
+    "word_count": 192,
+    "img_count": 11,
+    "has_gif": false,
+    "cta_count": 4,
+    "ctas": [
+      "Gifts",
+      "Shop women",
+      "Shop men",
+      "Shop gifts"
+    ],
+    "layout_style": "Híbrido (Copy + Visual)",
+    "triggers": [
+      "Urgencia / Escasez"
+    ]
+  },
+  {
+    "id": "6b1bbe40b00fb99d9c32705d",
+    "brand": "peak-performance",
+    "brand_name": "Peak Performance",
+    "category": "Técnica",
+    "subject": "Holiday greetings from Åre, Sweden",
+    "from_name": "Peak Performance",
+    "from_email": "peakperformance@news.peakperformance.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-11 09:11:26",
+    "folder": "peak-performance/2026-12-11_holiday-greetings-from-åre-sweden",
+    "html_path": "peak-performance/2026-12-11_holiday-greetings-from-åre-sweden/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "As another winter season begins, we look back with gratitude and ahead with excitement. From Åre, Sweden, to wherever the mountains take you, we wish you memorable days in the snow and moments worth sharing. Become a mem",
+    "search_text": "as another winter season begins, we look back with gratitude and ahead with excitement. from åre, sweden, to wherever the mountains take you, we wish you memorable days in the snow and moments worth sharing. become a member and get complimentary shipping women men junior ski from the mountains that shaped us holiday greetings from åre, sweden as another winter season begins, we look back with gratitude and ahead with excitement. from åre, sweden, to wherever the mountains take you, we wish you memorable days in the snow and moments worth sharing. place your order by wednesday, december 16, 2026 for possible delivery before the holidays*. explore gift guide new this december layers for every cold day ski wear and winter outerwear have arrived, in fresh colors and updated styles. winter asks a lot of what you wear, and these are made to answer it. some days are for ski laps, others for snowy walks. whichever kind of day it is, these styles keep you warm and comfortable. accessories finish every look, so you're ready for the cold from head to toe. men women frost down puffer jacket built for cold frost is our go-to down jacket for dependable warmth and everyday versatility, a proven bestseller for over a decade. built with a modern puffer silhouette and premium down insulation, it delivers a soft, lightweight feel with high thermal performance. crafted from lightweight polyamide, it's easy to wear, easy to pack, and ready for changing conditions. a reliable essential balancing function, comfort and style. men women what do you think about this email? women men junior ski you are receiving this email because you have opted in to receive the following type of communications: . you may update your communication preferences and tailor your communication experience at any time by clicking here. if you no longer wish to recieve commercial updates via email from us, please press unsubscribe below to withdraw your consent. update your profile and email preferences privacy policy view in browser help center unsubscribe peakperformance.com © 2026 peak performance production ab all rights reserved södra hamnvägen 10 115 41 stockholm, sweden *place your order before wednesday, december 16, 2026 11:00 am cet, for possible delivery in time for the holidays. orders are packed and shipped monday to friday. due to holiday demand, some packages may still experience delays. deliveries to ski resorts may require additional transit time. please refer to our shipping and delivery policy for full terms and conditions. peak performance - an amer sports brand amer sports spain parque de negocios mas blau ii, calle conca de barberá 4-6 08820 el prat del llobregat barcelona spain esa 58644303",
+    "word_count": 443,
+    "img_count": 12,
+    "has_gif": true,
+    "cta_count": 2,
+    "ctas": [
+      "EXPLORE GIFT GUIDE",
+      "Help Center"
+    ],
+    "layout_style": "Híbrido (Copy + Visual)",
+    "triggers": [
+      "VIP / Exclusividad"
+    ]
+  },
+  {
     "id": "6b1b0560f783e406885f30c4",
     "brand": "nude-project",
     "brand_name": "Nude Project",
