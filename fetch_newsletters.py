@@ -157,6 +157,7 @@ BRAND_MAP = {
     "sportyandrich": ("Sporty & Rich", "Streetwear"),
     "sporty & rich": ("Sporty & Rich", "Streetwear"),
     "sporty and rich": ("Sporty & Rich", "Streetwear"),
+    "ssstufff": ("SSSTUFFF", "Streetwear"),
     "stussy": ("Stüssy", "Streetwear"),
     "uniqlo": ("Uniqlo", "Streetwear"),
     "yuxus": ("Yuxus", "Streetwear"),
