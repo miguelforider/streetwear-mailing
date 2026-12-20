@@ -1,5 +1,31 @@
 [
   {
+    "id": "6b28265fbac0a5ed0b9ec1c1",
+    "brand": "scuffers",
+    "brand_name": "Scuffers",
+    "category": "Streetwear",
+    "subject": "Gift panic? got you.",
+    "from_name": "Scuffers",
+    "from_email": "help@scuffers.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-20 19:02:48",
+    "folder": "scuffers/2026-12-20_gift-panic-got-you",
+    "html_path": "scuffers/2026-12-20_gift-panic-got-you/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "order by 12:00 tomorrow — it'll be there before the 25th. christmas delivery — order by 12:00 tomorrow for mainland Spain. FIND THE GIFT Worldwide shippingLearn more Discover allStores Easy returns & exchangesLearn more ",
+    "search_text": "order by 12:00 tomorrow — it'll be there before the 25th. christmas delivery — order by 12:00 tomorrow for mainland spain. find the gift worldwide shippinglearn more discover allstores easy returns & exchangeslearn more no longer want to receive these emails? unsubscribe worldwide shippinglearn morediscover allstoreseasy returns & exchangeslearn more no longer want to receive these emails? unsubscribe.",
+    "word_count": 58,
+    "img_count": 27,
+    "has_gif": false,
+    "cta_count": 2,
+    "ctas": [
+      "FIND THE GIFT",
+      "Learn more"
+    ],
+    "layout_style": "Visual / Lookbook",
+    "triggers": []
+  },
+  {
     "id": "6b27d8709b0f1b0d55cec523",
     "brand": "jane-motorcycles",
     "brand_name": "Jane Motorcycles",
