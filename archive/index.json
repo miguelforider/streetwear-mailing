@@ -1,5 +1,30 @@
 [
   {
+    "id": "6b2e30c1a85274310a6a047b",
+    "brand": "scuffers",
+    "brand_name": "Scuffers",
+    "category": "Streetwear",
+    "subject": "merry xmas ;)",
+    "from_name": "Scuffers",
+    "from_email": "help@scuffers.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-25 09:00:44",
+    "folder": "scuffers/2026-12-25_merry-xmas",
+    "html_path": "scuffers/2026-12-25_merry-xmas/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "As always, with love happy holidays — enjoy these days with your people, no rush, no screens. as always — with love. Worldwide shippingLearn more Discover allStores Easy returns & exchangesLearn more No longer want to re",
+    "search_text": "as always, with love happy holidays — enjoy these days with your people, no rush, no screens. as always — with love. worldwide shippinglearn more discover allstores easy returns & exchangeslearn more no longer want to receive these emails? unsubscribe worldwide shippinglearn morediscover allstoreseasy returns & exchangeslearn more no longer want to receive these emails? unsubscribe.",
+    "word_count": 56,
+    "img_count": 17,
+    "has_gif": false,
+    "cta_count": 1,
+    "ctas": [
+      "Learn more"
+    ],
+    "layout_style": "Visual / Lookbook",
+    "triggers": []
+  },
+  {
     "id": "6b2d1e8b43faf76889ef5398",
     "brand": "loveobsessed",
     "brand_name": "LOVEOBSESSED",
