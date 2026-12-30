@@ -1,5 +1,83 @@
 [
   {
+    "id": "6b34120e55e29b72f141a4f9",
+    "brand": "scuffers",
+    "brand_name": "Scuffers",
+    "category": "Streetwear",
+    "subject": "It's time for one last surprise",
+    "from_name": "Scuffers",
+    "from_email": "help@scuffers.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-29 20:03:22",
+    "folder": "scuffers/2026-12-29_its-time-for-one-last-surprise",
+    "html_path": "scuffers/2026-12-29_its-time-for-one-last-surprise/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "MONOGRAM CAPSULE Reyes delivery - order by 2 jan, 12:00. VIEW MORE VIEW MORE Worldwide shippingLearn more Discover allStores Easy returns & exchangesLearn more No longer want to receive these emails? Unsubscribe Worldwid",
+    "search_text": "monogram capsule reyes delivery - order by 2 jan, 12:00. view more view more worldwide shippinglearn more discover allstores easy returns & exchangeslearn more no longer want to receive these emails? unsubscribe worldwide shippinglearn morediscover allstoreseasy returns & exchangeslearn more no longer want to receive these emails? unsubscribe.",
+    "word_count": 48,
+    "img_count": 27,
+    "has_gif": false,
+    "cta_count": 2,
+    "ctas": [
+      "VIEW MORE",
+      "Learn more"
+    ],
+    "layout_style": "Visual / Lookbook",
+    "triggers": []
+  },
+  {
+    "id": "6b3411f79830cd10de5c4eab",
+    "brand": "nude-project",
+    "brand_name": "Nude Project",
+    "category": "Streetwear",
+    "subject": "THE NEW SEBAGO IS LIVE",
+    "from_name": "Nude Project",
+    "from_email": "info@nude-project.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-29 20:03:00",
+    "folder": "nude-project/2026-12-29_the-new-sebago-is-live",
+    "html_path": "nude-project/2026-12-29_the-new-sebago-is-live/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "You know what happened last time Man Woman New In NUDE PROJECT X SEBAGO LIVE NOW Our favourite collaboration’s favourite sequel. We had to run it back with sebago After the last drop, returning for a second round was the",
+    "search_text": "you know what happened last time man woman new in nude project x sebago live now our favourite collaboration’s favourite sequel. we had to run it back with sebago after the last drop, returning for a second round was the only option. available now online. shop new sebago exclusive sebago redeem reward online version | email preferences | unsubscribe according to regulation (eu) 2016/679 (gdpr) and organic law 3/2018 (lopdgdd), your personal data will be processed by nude project, s.l.u. (n.i.f. b01945328) to manage communications and the business relationship. you can exercise your rights by writing to dataprotection@nude-project.com or by mail to calle pujades, 81, 08005, barcelona (spain). for more information, please refer to our privacy policy.",
+    "word_count": 117,
+    "img_count": 13,
+    "has_gif": false,
+    "cta_count": 1,
+    "ctas": [
+      "Shop New Sebago"
+    ],
+    "layout_style": "Híbrido (Copy + Visual)",
+    "triggers": [
+      "VIP / Exclusividad"
+    ]
+  },
+  {
+    "id": "6b340282455784a4de894ce0",
+    "brand": "loveobsessed",
+    "brand_name": "LOVEOBSESSED",
+    "category": "Streetwear",
+    "subject": "Houston, tenemos un problema: ¡los Reyes! 🎁",
+    "from_name": "David & Carlos · LOVEOBSESSED®",
+    "from_email": "contact@loveobsessed.es",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2026-12-29 18:57:04",
+    "folder": "loveobsessed/2026-12-29_houston-tenemos-un-problema-los-reyes",
+    "html_path": "loveobsessed/2026-12-29_houston-tenemos-un-problema-los-reyes/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "Si estás así, esto es para ti. Para darte de baja, haz click aquí: Unsubscribe. loveobsessed Ronda de la Baronia, 46 Villar del Arzobispo, V 46170",
+    "search_text": "si estás así, esto es para ti. para darte de baja, haz click aquí: unsubscribe. loveobsessed ronda de la baronia, 46 villar del arzobispo, v 46170",
+    "word_count": 26,
+    "img_count": 16,
+    "has_gif": false,
+    "cta_count": 1,
+    "ctas": [
+      "Encontrar regalos."
+    ],
+    "layout_style": "Visual / Lookbook",
+    "triggers": []
+  },
+  {
     "id": "6b3384fc55e29b72f13ff69f",
     "brand": "pas-normal-studios",
     "brand_name": "Pas Normal Studios",
