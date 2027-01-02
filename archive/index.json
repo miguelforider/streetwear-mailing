@@ -1,5 +1,60 @@
 [
   {
+    "id": "6b38049eba58b6145d6482d3",
+    "brand": "jane-motorcycles",
+    "brand_name": "Jane Motorcycles",
+    "category": "Directos moto",
+    "subject": "Just in: indigo denim, waxed vests, long sleeves",
+    "from_name": "JANE Motorcycles",
+    "from_email": "alexander@janemotorcycles.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2027-01-01 19:55:07",
+    "folder": "jane-motorcycles/2027-01-01_just-in-indigo-denim-waxed-vests-long-sl",
+    "html_path": "jane-motorcycles/2027-01-01_just-in-indigo-denim-waxed-vests-long-sl/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "JANE MOTORCYCLES MERCER RIDING SHIRT MERCER RIDING SHIRT - LIGHT INDIGO DENIM $225 MERCER RIDING SHIRT - DARK INDIGO DENIM $225 MERCER RIDING SHIRT - OLDSKOOL CAMO $225 BEDFORD PANT BEDFORD PANT - LIGHT INDIGO DENIM $255",
+    "search_text": "jane motorcycles mercer riding shirt mercer riding shirt - light indigo denim $225 mercer riding shirt - dark indigo denim $225 mercer riding shirt - oldskool camo $225 bedford pant bedford pant - light indigo denim $255 bedford pant - dark indigo denim $255 bedford double knee pant - natural canvas $195 bedford pant - tan corduroy $195 bqe heavyweight waxed canvas vest bqe heavyweight waxed canvas vest - brown $345 bqe heavyweight waxed canvas vest - black $345 premium long sleeve tees mott street long sleeve - oil $85 mulberry street long sleeve - oil $85 ludlow tiger long sleeve - oil $85 mott street long sleeve - white $85 mulberry street long sleeve - white $85 ludlow tiger long sleeve - white $85 shop new arrivals winter sale remaining stock. sizes are limited. arctic kingsland parka - waxed orange $555 $795 30% off arctic kingsland parka - tan $635 $795 20% off arctic kingsland parka - woodland camo $635 $795 20% off humboldt quilted vest - olive $205 $295 31% off humboldt quilted vest - black $235 $295 20% off lined mechanic's jacket - blue violet $275 $345 20% off fulton cargo pant - black $145 $195 26% off fulton cargo pant - navy $145 $195 26% off fulton cargo pant - ranger green $145 $195 26% off shop the sale in store at 396 wythe ave. jane motorcycles · 396 wythe ave, brooklyn, ny 11249 unsubscribe",
+    "word_count": 239,
+    "img_count": 25,
+    "has_gif": false,
+    "cta_count": 2,
+    "ctas": [
+      "SHOP NEW ARRIVALS",
+      "SHOP THE SALE"
+    ],
+    "layout_style": "Híbrido (Copy + Visual)",
+    "triggers": [
+      "Descuento / Incentivo",
+      "Urgencia / Escasez"
+    ]
+  },
+  {
+    "id": "6b37edfe0ad54a1eca13290d",
+    "brand": "scuffers",
+    "brand_name": "Scuffers",
+    "category": "Streetwear",
+    "subject": "REYES GIFTS - order by 2/01, there before 5/01.",
+    "from_name": "Scuffers",
+    "from_email": "help@scuffers.com",
+    "to": "streetwear_moto_8asc@maxxspace.com",
+    "date": "2027-01-01 18:05:51",
+    "folder": "scuffers/2027-01-01_reyes-gifts-order-by-201-there-before-50",
+    "html_path": "scuffers/2027-01-01_reyes-gifts-order-by-201-there-before-50/email.html",
+    "campaign_type": "Editorial / Marca",
+    "text_preview": "Last day to order is tomorrow, 12:00. Reyes delivery - order by 12:00 tomorrow. FIND THE GIFT Worldwide shippingLearn more Discover allStores Easy returns & exchangesLearn more No longer want to receive these emails? Uns",
+    "search_text": "last day to order is tomorrow, 12:00. reyes delivery - order by 12:00 tomorrow. find the gift worldwide shippinglearn more discover allstores easy returns & exchangeslearn more no longer want to receive these emails? unsubscribe worldwide shippinglearn morediscover allstoreseasy returns & exchangeslearn more no longer want to receive these emails? unsubscribe.",
+    "word_count": 51,
+    "img_count": 28,
+    "has_gif": false,
+    "cta_count": 2,
+    "ctas": [
+      "FIND THE GIFT",
+      "Learn more"
+    ],
+    "layout_style": "Visual / Lookbook",
+    "triggers": []
+  },
+  {
     "id": "6b37b38e9b7956242dcffa3e",
     "brand": "orggeïl",
     "brand_name": "Orggeïl",
